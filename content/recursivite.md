@@ -17,6 +17,7 @@ mots_cles: [récursivité, récursif, fonction récursive, cas de base, appel r�
 <li>un <strong>appel récursif</strong> sur un problème <strong>plus petit</strong>, qui se rapproche du cas de base.</li>
 </ul>
 <p>Chaque appel a <strong>ses propres variables</strong>, comme une copie de la fonction. Les appels en attente sont rangés dans la <strong>pile d'appels</strong> : le dernier appelé est le premier à finir.</p>
+<p>Exemples : factorielle, puissance, somme d'une liste, arbres, tri fusion.</p>
 <p><strong>Pour l'écrire</strong> : le cas de base ; puis on suppose que l'appel sur le problème plus petit marche, et on s'en sert.</p>
 <p>Une donnée <strong>récursive</strong> appelle une fonction récursive : un <strong>arbre binaire</strong> est vide, ou un nœud avec deux sous-arbres, qui sont des arbres.</p>
 </section>

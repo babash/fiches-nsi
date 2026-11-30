@@ -24,6 +24,7 @@ mots_cles: [ABR, arbre binaire de recherche, clé, recherche, insertion, minimum
 <g font-family="Lato, Arial, sans-serif" font-size="11.5" fill="#1f2328"><text x="2" y="14">chercher 9 :</text><text x="2" y="27">9 &lt; 12, à gauche</text><text x="2" y="53">9 &gt; 5,</text><text x="2" y="66">à droite</text></g>
 </svg>
 <p>Conséquences : le <strong>parcours infixe</strong> donne les clés <strong>triées</strong> (2 5 9 12 15 18) ; pour <strong>chercher</strong> ou <strong>insérer</strong>, on descend d'un seul côté à chaque nœud, sur <strong>un seul chemin</strong>.</p>
+<p>C'est la recherche dichotomique, rangée dans un arbre.</p>
 <p>Clés toutes différentes ici ; un sujet peut mettre les égales à droite.</p>
 </section>
 
@@ -126,9 +127,9 @@ print(minimum(abr))
 
 <section class="eclair">
 <h2>Exercice éclair</h2>
-<p>On insère 10, 4, 15, 2, 7, dans cet ordre, dans un ABR vide. Dessine l'arbre. Donne sa hauteur et son parcours infixe.</p>
+<p>On insère 10, 4, 15, 2, 7, dans cet ordre, dans un ABR vide. Dessine l'arbre. Donne sa hauteur et son parcours infixe. Où va ensuite 8 ?</p>
 <p><strong>Pour aller au bout</strong> : <a href="https://babash.github.io/quizz-nsi/revision.html?cours=abr">cours-quiz</a>, <a href="https://babash.github.io/Babash-NSI-SNT/nsi-terminale/fichiers/arbres-binaires-exercices-terminale/abr/">TD</a> et <a href="https://babash.github.io/Babash-NSI-SNT/nsi-terminale/fichiers/td-bac-abr/">TD type bac</a> « Arbres binaires de recherche ».</p>
 <details class="reponse"><summary>Réponse</summary>
-<div class="a-l-envers">10 en haut ; 4 à gauche (enfants 2 et 7), 15 à droite. Hauteur 2. Infixe : 2 4 7 10 15.</div>
+<div class="a-l-envers">10 en haut ; 4 à gauche (enfants 2 et 7), 15 à droite. Hauteur 2. Infixe : 2 4 7 10 15. Puis 8 &lt; 10, 8 &gt; 4, 8 &gt; 7 : 8 devient l'enfant droit de 7.</div>
 </details>
 </section>

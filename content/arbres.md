@@ -35,6 +35,7 @@ mots_cles: [arbre, arbre binaire, nœud, racine, feuille, nœud interne, sous-ar
 </svg>
 <ul>
 <li><strong>Feuilles</strong> D, G, F ; <strong>nœuds internes</strong> A, B, C, E ; B : <strong>enfant gauche</strong> de A ; C : un seul enfant, droit. <strong>Taille</strong> 7 ; <strong>profondeur</strong> de E : 2 ; <strong>hauteur</strong> 3 (A, B, E, G ; 4 si le sujet compte les nœuds).</li>
+<li>Partout : dossiers d'un disque, arbre généalogique, page web, expression (3 + 4) × 2.</li>
 <li><strong>Encadrement</strong> : <em>h</em> + 1 ≤ <em>n</em> ≤ 2<sup><em>h</em>+1</sup> − 1 (ici 4 ≤ 7 ≤ 15). Filiforme : <em>h</em> = <em>n</em> − 1 ; équilibré : <em>h</em> ≈ log<sub>2</sub>(<em>n</em>).</li>
 </ul>
 </section>
@@ -118,6 +119,7 @@ a = Noeud("A", B, Noeud("C", None, Noeud("F")))
 <ul>
 <li>Confondre <strong>taille</strong> (nœuds : 7) et <strong>hauteur</strong> (arêtes : 3).</li>
 <li>Oublier le cas de base : <code>AttributeError</code> sur <code>None</code>.</li>
+<li>Mélanger les conventions : hauteur décalée de 1.</li>
 <li>Ordre : racine avant (<strong>pré</strong>), au milieu (<strong>in</strong>), après (<strong>suf</strong>).</li>
 </ul>
 </section>
