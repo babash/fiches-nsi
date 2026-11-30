@@ -34,6 +34,8 @@ Chaque encadré est un `<section>` avec un titre `<h2>`. Les quatre encadrés ob
 
 À l'écran, la réponse s'ouvre d'un clic ; sur papier, elle est imprimée à l'envers.
 
+Variante en usage dans les fiches des arbres binaires, des ABR et de la récursivité (30/11/2026) : le même `<section class="eclair">` s'intitule **Je m'entraîne** et pose quatre questions numérotées (`<ol>`) ; la réponse repliée s'intitule « Réponses » et les reprend dans le même ordre (`<div class="a-l-envers"><ol>…</ol></div>`).
+
 ## Le code et son affichage
 
 ```html
@@ -55,12 +57,14 @@ Chaque encadré est un `<section>` avec un titre `<h2>`. Les quatre encadrés ob
 - Le texte du PDF est en 9,75 pt (9,5 pt pour une fiche « remplie ») et le code des blocs en 8,25 pt (11 px) : on ne réduit pas la police, on raccourcit le texte. La génération affiche la hauteur de chaque fiche ; une fiche trop haute est signalée, et une fiche qui déborde arrête la publication.
 - **Deux sortes de fiches.** La génération affiche le taux de remplissage de chaque colonne de chaque fiche (`[REMPLISSAGE] fiche : gauche …, droite …`).
   - **Fiche ordinaire** (le cas par défaut) : marges de 7, 8 et 17 mm, texte en 9,75 pt (tableaux en 8,6 pt), la colonne de gauche est remplie en premier, le reste va à droite. 400 à 550 mots de texte et 2 ou 3 blocs de code environ.
-  - **Fiche remplie** (`remplie: true` dans l'en-tête ; modèle : la fiche des piles et des files, 600 mots environ et 4 à 5 blocs de code) : elle occupe exactement la page. Ce qui change : marges de 6, 7 et 15 mm (la mention reste à 10 mm du bord) ; texte en 9,5 pt, tableaux compris, interligne 1,25 ; code en 8,25 pt, interligne 1,2 ; encadrés plus serrés ; les deux colonnes sont équilibrées (la suite des encadrés est coupée là où elles sont le plus proches) ; à partir de 95 % de remplissage dans les deux colonnes, les encadrés s'étirent jusqu'au bas de la page.
-  - Pour rendre une fiche « remplie » : ajouter `remplie: true`, puis viser 98 à 100 % dans chaque colonne, à 2 % près, en ajoutant ou en retirant une ligne dans la colonne trop courte ou trop longue, ou en découpant un grand encadré en deux (comme « Recherche » et « Insertion » dans la fiche des ABR).
+  - **Fiche remplie** (`remplie: true` dans l'en-tête ; modèle : la fiche des piles et des files, 600 mots environ et 4 à 5 blocs de code ; aussi les fiches des arbres binaires, des ABR et de la récursivité) : elle occupe exactement la page. Ce qui change : marges de 6, 7 et 15 mm (la mention reste à 10 mm du bord) ; texte en 9,5 pt, tableaux compris, interligne 1,25 ; code en 8,25 pt, interligne 1,2 ; encadrés plus serrés ; les deux colonnes sont équilibrées (la suite des encadrés est coupée là où elles sont le plus proches) ; à partir de 95 % de remplissage dans les deux colonnes, les encadrés s'étirent jusqu'au bas de la page.
+  - Pour rendre une fiche « remplie » : ajouter `remplie: true`, puis viser 98 à 100 % dans chaque colonne, à 2 % près, en ajoutant ou en retirant une ligne dans la colonne trop courte ou trop longue, ou en découpant un grand encadré en deux (comme « Rechercher : un seul appel » et « Insérer : la clé devient une feuille » dans la fiche des ABR).
+  - Seule la mesure du workflow de publication fait foi : il fabrique les PDF avec le Chromium de Puppeteer 5.5 (Chromium 88). Un Chromium récent donne des hauteurs un peu différentes : le 30/11/2026, il réduisait à 98 ou 99 % des fiches qui tiennent sans réduction à la publication.
 
 ## Écriture
 
 - Phrases courtes, vocabulaire du programme expliqué, termes anglais traduits (*string*, *stack*).
-- Consignes impersonnelles (« Qu'affiche ce programme ? ») ; langage inclusif (« élèves », « Admis·e »).
+- Consignes courtes, au tutoiement (« Donne le parcours préfixe de cet ABR. ») ou en question (« Qu'affiche ce programme ? ») ; langage inclusif (« élèves », « Admis·e »).
+- Liens : toujours l'adresse complète (`https://babash.github.io/fiches-nsi/fiches/abr/`), jamais un chemin relatif (`../abr/`). Les PDF sont fabriqués par un serveur local : un lien relatif y deviendrait `http://localhost:3001/…`, mort dans le PDF publié. Sur papier, l'adresse d'un lien ne s'imprime pas : l'écrire aussi en clair quand elle sert (« Pour aller au bout (babash.github.io/Babash-NSI-SNT) : … »).
 - Contextes de Mayotte quand ils viennent naturellement (communes, barge, pluie), sans cliché ; données fictives signalées.
 - Schémas : SVG écrits à la main, dans la fiche, avec `class="schema"`, `role="img"` et un `aria-label` qui les décrit. Aucune image d'origine inconnue.

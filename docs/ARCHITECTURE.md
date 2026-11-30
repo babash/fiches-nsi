@@ -7,7 +7,7 @@ Le générateur transforme des fichiers Markdown (`content/*.md`) en un site sta
 ## Ce que voit l'élève
 
 - **L'accueil** range les fiches par niveau (SNT et début de 1re, 1re, terminale), puis par thème du programme. Chaque fiche a son résumé et un bouton PDF. La recherche porte sur le titre, le résumé, le thème et les mots-clés, sans tenir compte des accents ; sans JavaScript, toutes les fiches restent affichées.
-- **Une fiche** en ligne : deux colonnes sur grand écran, une sur téléphone ; en haut, le retour à l'accueil et le PDF ; en bas, la fiche précédente et la suivante. La réponse de l'exercice éclair s'ouvre d'un clic.
+- **Une fiche** en ligne : deux colonnes sur grand écran, une sur téléphone ; en haut, le retour à l'accueil et le PDF ; en bas, la fiche précédente et la suivante. La réponse de l'exercice éclair (ou celles de « Je m'entraîne ») s'ouvre d'un clic.
 - **Le PDF** : une page A4 par fiche, sans réduction de la police, la réponse de l'exercice imprimée à l'envers, l'auteur et la licence en bas à droite, à 10 mm du bord.
 
 Aucune ressource n'est chargée d'un autre site : les polices sont dans `public/fonts/`, et le code est coloré pendant la génération (highlight.js, côté Node.js).

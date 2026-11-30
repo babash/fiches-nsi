@@ -1,8 +1,8 @@
 # 📝 Fiches de révision NSI
 
-**Une fiche A4 par notion, de la variable au routage : l'essentiel, un exemple de code exécuté, les erreurs fréquentes, à retenir et un exercice éclair.** Pour la seconde, en SNT, et pour la 1re et la terminale NSI.
+**Une fiche A4 par notion, de la variable au routage : l'essentiel, un exemple de code exécuté, les erreurs fréquentes, à retenir et un exercice corrigé.** Pour la seconde, en SNT, et pour la 1re et la terminale NSI.
 
-> Les élèves retrouvent d'un coup d'œil l'essentiel d'une notion : une définition courte, un exemple de code avec ce qu'il affiche, les erreurs à éviter et une question pour se tester. Ils et elles gardent la fiche ouverte à côté de leur programme, ou imprimée sur la table, puis s'en servent pour réviser avant une évaluation.
+> Les élèves retrouvent d'un coup d'œil l'essentiel d'une notion : une définition courte, un exemple de code avec ce qu'il affiche, les erreurs à éviter et un exercice pour se tester. Ils et elles gardent la fiche ouverte à côté de leur programme, ou imprimée sur la table, puis s'en servent pour réviser avant une évaluation.
 
 ## 👉 [Lire et imprimer : babash.github.io/fiches-nsi](https://babash.github.io/fiches-nsi/)
 
@@ -14,7 +14,7 @@ Les Fiches de révision NSI font partie des [Ressources NSI et SNT](https://baba
 
 ## Ce que contiennent les fiches
 
-Les 22 fiches suivent le même gabarit : une page A4 en deux colonnes, avec **l'essentiel** (définition et vocabulaire du programme), un **exemple** de code et son affichage réel, la **trace** quand elle aide, les **erreurs fréquentes** (les vrais messages de Python et les idées fausses connues des élèves), **à retenir** et un **exercice éclair**, dont la réponse est repliée en ligne et imprimée à l'envers sur papier. Chaque exemple de code est exécuté par les tests du dépôt avant chaque publication.
+Les 22 fiches suivent le même gabarit : une page A4 en deux colonnes, avec **l'essentiel** (définition et vocabulaire du programme), un **exemple** de code et son résultat réel (son affichage, ou un tableau qui déroule le calcul), la **trace** quand elle aide, les **erreurs fréquentes** (les vrais messages de Python et les idées fausses connues des élèves), **à retenir** et un **exercice éclair**, dont la réponse est repliée en ligne et imprimée à l'envers sur papier. Les fiches des arbres binaires, des ABR et de la récursivité finissent par **Je m'entraîne** : quatre questions, dont les réponses sont repliées et imprimées de la même façon. Ces trois fiches et celle des piles et des files remplissent toute leur page A4. Chaque exemple de code est exécuté par les tests du dépôt avant chaque publication.
 
 ### SNT et début de 1re NSI
 
@@ -60,7 +60,7 @@ Toutes les fiches en un seul PDF, une fiche par page : [fiches/all.pdf](https://
 | Usage | Comment |
 |---|---|
 | **Sur papier** | Chaque fiche se télécharge en PDF A4 (bouton **PDF** de sa carte, sur l'accueil), lisible en noir et blanc. **Toutes les fiches (PDF)** les réunit, une par page. |
-| **Pour s'entraîner seul·e** | L'accueil range les fiches par niveau et par thème, et cherche par mot (« boucle », « SQL », « récursivité ») ; chaque fiche se termine par un exercice éclair corrigé. Sur téléphone, elle passe sur une colonne. |
+| **Pour s'entraîner seul·e** | L'accueil range les fiches par niveau et par thème, et cherche par mot (« boucle », « SQL », « récursivité ») ; chaque fiche se termine par un exercice corrigé (un exercice éclair, ou les quatre questions de « Je m'entraîne » pour les arbres binaires, les ABR et la récursivité). Sur téléphone, elle passe sur une colonne. |
 | **Avec des collègues** | Chaque fiche est un fichier Markdown du dossier `content/` : tu peux en adapter une ou en écrire une nouvelle à partir du [modèle](docs/exemple-affichage.md), puis régénérer le site et les PDF ([Architecture](docs/ARCHITECTURE.md)). |
 
 ## Pour aller plus loin
