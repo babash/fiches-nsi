@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Les arbres binaires · Fiches de révision NSI</title>
-  <meta name="description" content="Vocabulaire (racine, feuille, taille, hauteur), un arbre binaire en Python, taille et hauteur récursives, parcours préfixe, infixe, suffixe et en largeur.">
+  <meta name="description" content="Définition récursive, vocabulaire sur un arbre dessiné (racine, feuille, sous-arbres, taille, hauteur, profondeur), taille et hauteur récursives déroulées, les quatre parcours, l'ABR en bref, et quatre automatismes corrigés.">
   <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../css/fiche-nsi.css">
 </head>
@@ -22,21 +22,40 @@
     <article class="fiche-corps">
 <section class="essentiel">
 <h2>L'essentiel</h2>
-<p>Un <strong>arbre</strong> range des données de façon hiérarchique. Il est fait de <strong>nœuds</strong> ; le nœud du haut est la <strong>racine</strong>, un nœud sans enfant est une <strong>feuille</strong>.</p>
-<p>Dans un <strong>arbre binaire</strong>, chaque nœud a au plus deux enfants : un <strong>sous-arbre gauche</strong> et un <strong>sous-arbre droit</strong>, éventuellement vides.</p>
+<ol>
+<li>Un <strong>arbre binaire</strong> est <strong>vide</strong>, ou c'est un <strong>nœud</strong> : une valeur et deux sous-arbres, qui sont eux-mêmes des arbres binaires.</li>
+<li>La <strong>taille</strong> est le nombre de nœuds. La <strong>hauteur</strong> compte les arêtes du plus long chemin de la racine à une feuille.</li>
+<li>Un nœud seul a une hauteur <strong>0</strong> ; l'arbre vide, <strong>−1</strong>.</li>
+<li>Une fonction sur un arbre est <strong>récursive</strong>, avec deux appels.</li>
+<li>Dans un <strong>ABR</strong>, le parcours infixe donne les valeurs triées.</li>
+</ol>
+</section>
+
+<section>
+<h2>Le vocabulaire sur l'arbre A</h2>
+<svg class="schema" viewBox="0 0 300 158" width="300" height="158" role="img" aria-label="L'arbre de référence. A est la racine. A a pour enfant gauche B et pour enfant droit C. B a pour enfants D et E. E a un enfant gauche, G. C a un enfant droit, F. Les feuilles D, G et F sont grisées. Un cadre en tirets entoure le sous-arbre gauche de A (B, D, E, G), un autre son sous-arbre droit (C, F). À gauche, la profondeur de chaque niveau, de 0 à 3, et une flèche : hauteur 3.">
+<g fill="none" stroke="#1f2328" stroke-width="1.1" stroke-dasharray="4 3"><rect x="58" y="40" width="114" height="102" rx="10"/><rect x="216" y="40" width="74" height="68" rx="10"/></g>
+<g stroke="#306998" stroke-width="1.6"><line x1="170" y1="20" x2="106" y2="56"/><line x1="170" y1="20" x2="240" y2="56"/><line x1="106" y1="56" x2="80" y2="92"/><line x1="106" y1="56" x2="140" y2="92"/><line x1="140" y1="92" x2="115" y2="128"/><line x1="240" y1="56" x2="268" y2="92"/></g>
+<g stroke="#306998" stroke-width="1.6"><circle cx="170" cy="20" r="11.5" fill="#fff"/><circle cx="106" cy="56" r="11.5" fill="#fff"/><circle cx="240" cy="56" r="11.5" fill="#fff"/><circle cx="140" cy="92" r="11.5" fill="#fff"/><circle cx="80" cy="92" r="11.5" fill="#d6d9de"/><circle cx="115" cy="128" r="11.5" fill="#d6d9de"/><circle cx="268" cy="92" r="11.5" fill="#d6d9de"/></g>
+<g font-family="Lato, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#1f2328"><text x="170" y="25">A</text><text x="106" y="61">B</text><text x="240" y="61">C</text><text x="80" y="97">D</text><text x="140" y="97">E</text><text x="115" y="133">G</text><text x="268" y="97">F</text></g>
+<g font-family="Lato, Arial, sans-serif" font-size="12" fill="#1f2328"><text x="186" y="17">racine</text><text x="207" y="34">arête</text><text x="130" y="132">feuille</text><text x="115" y="155" text-anchor="middle">sous-arbre gauche de A</text><text x="253" y="120" text-anchor="middle">sous-arbre</text><text x="253" y="132" text-anchor="middle">droit de A</text></g>
+<g font-family="Lato, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#1f2328"><text x="18" y="24">0</text><text x="18" y="60">1</text><text x="18" y="96">2</text><text x="18" y="132">3</text></g>
+<text x="9" y="78" font-family="Lato, Arial, sans-serif" font-size="11.5" fill="#1f2328" text-anchor="middle" transform="rotate(-90 9 78)">profondeur</text>
+<g stroke="#1f2328" stroke-width="1.2" fill="none"><path d="M32 22 V126"/><path d="M28 28 L32 21 L36 28"/><path d="M28 120 L32 127 L36 120"/></g>
+<text x="46" y="74" font-family="Lato, Arial, sans-serif" font-size="11.5" fill="#1f2328" text-anchor="middle" transform="rotate(-90 46 74)">hauteur 3</text>
+</svg>
 <ul>
-<li><strong>Taille</strong> : le nombre de nœuds.</li>
-<li><strong>Profondeur</strong> d'un nœud : le nombre d'arêtes entre la racine et lui (la racine est à la profondeur 0).</li>
-<li><strong>Hauteur</strong> : la plus grande profondeur d'un nœud, c'est-à-dire le nombre d'arêtes du plus long chemin de la racine à une feuille.</li>
-</ul>
-<p><strong>Convention de cette fiche</strong> : un arbre réduit à un nœud a une hauteur de <strong>0</strong> ; l'arbre vide, de <strong>−1</strong>. D'autres sujets comptent les nœuds et donnent 1 au nœud seul : un énoncé doit toujours préciser sa convention.</p>
-<ul>
-<li>Un arbre binaire de hauteur <em>h</em> a au plus 2<sup><em>h</em>+1</sup> − 1 nœuds.</li>
+<li>D, G et F n'ont pas d'enfant : ce sont des <strong>feuilles</strong>. Les autres sont <strong>internes</strong>.</li>
+<li>B est l'<strong>enfant gauche</strong> de A ; A est le <strong>parent</strong> de B.</li>
+<li>La <strong>profondeur</strong> de E est 2 (deux arêtes depuis la racine).</li>
+<li>Une expression comme (3 + 4) × 2 est un arbre binaire.</li>
+<li><strong>Encadrement</strong> : <em>h</em> + 1 ≤ <em>n</em> ≤ 2<sup><em>h</em>+1</sup> − 1 (ici 4 ≤ 7 ≤ 15). Un arbre filiforme a <em>h</em> = <em>n</em> − 1 ; un arbre équilibré, <em>h</em> ≈ log<sub>2</sub>(<em>n</em>).</li>
 </ul>
 </section>
 
 <section class="exemple">
-<h2>Exemple en Python</h2>
+<h2>Un arbre est récursif</h2>
+<p>L'arbre vide est <code>None</code>. Un nœud est un objet <code>Noeud</code> (ou <code>ArbreBinaire</code>). Une feuille s'écrit <code>Noeud(3)</code> ; l'arbre de racine 5 et de feuilles 3 et 8, <code>Noeud(5, Noeud(3), Noeud(8))</code>.</p>
 <pre class="code" tabindex="0" data-langage="python"><code class="hljs language-python"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Noeud</span>:
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, valeur, g=<span class="hljs-literal">None</span>, d=<span class="hljs-literal">None</span></span>):
         self.valeur = valeur
@@ -44,81 +63,101 @@
         self.droit = d     <span class="hljs-comment"># sous-arbre droit</span>
 
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">taille</span>(<span class="hljs-params">a</span>):
-    <span class="hljs-keyword">if</span> a <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:          <span class="hljs-comment"># arbre vide</span>
+    <span class="hljs-keyword">if</span> a <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:          <span class="hljs-comment"># cas de base</span>
         <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>
-    <span class="hljs-keyword">return</span> <span class="hljs-number">1</span> + taille(a.gauche) + taille(a.droit)
+    g = taille(a.gauche)   <span class="hljs-comment"># appel à gauche</span>
+    d = taille(a.droit)    <span class="hljs-comment"># appel à droite</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-number">1</span> + g + d       <span class="hljs-comment"># on combine</span>
 
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">hauteur</span>(<span class="hljs-params">a</span>):
-    <span class="hljs-keyword">if</span> a <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:      <span class="hljs-comment"># convention : vide, -1</span>
-        <span class="hljs-keyword">return</span> -<span class="hljs-number">1</span>
+    <span class="hljs-keyword">if</span> a <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+        <span class="hljs-keyword">return</span> -<span class="hljs-number">1</span>          <span class="hljs-comment"># convention du cours</span>
     g = hauteur(a.gauche)
     d = hauteur(a.droit)
     <span class="hljs-keyword">return</span> <span class="hljs-number">1</span> + <span class="hljs-built_in">max</span>(g, d)
+</code></pre>
+<table>
+<thead><tr><th>Nœud</th><th>taille = 1 + g + d</th><th>hauteur = 1 + max(g, d)</th></tr></thead>
+<tbody>
+<tr><td>D, G, F</td><td>1&#xa0;+&#xa0;0&#xa0;+&#xa0;0&#xa0;=&#xa0;1</td><td>1&#xa0;+ max(−1,−1)&#xa0;=&#xa0;0</td></tr>
+<tr><td>E</td><td>1&#xa0;+&#xa0;1&#xa0;+&#xa0;0&#xa0;=&#xa0;2</td><td>1&#xa0;+ max(0,−1)&#xa0;=&#xa0;1</td></tr>
+<tr><td>B</td><td>1&#xa0;+&#xa0;1&#xa0;+&#xa0;2&#xa0;=&#xa0;4</td><td>1&#xa0;+ max(0,1)&#xa0;=&#xa0;2</td></tr>
+<tr><td>C</td><td>1&#xa0;+&#xa0;0&#xa0;+&#xa0;1&#xa0;=&#xa0;2</td><td>1&#xa0;+ max(−1,0)&#xa0;=&#xa0;1</td></tr>
+<tr><td>A</td><td>1&#xa0;+&#xa0;4&#xa0;+&#xa0;2&#xa0;=&#xa0;<strong>7</strong></td><td>1&#xa0;+ max(2,1)&#xa0;=&#xa0;<strong>3</strong></td></tr>
+</tbody>
+</table>
+</section>
 
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">prefixe</span>(<span class="hljs-params">a</span>):
+<section class="exemple">
+<h2>Les quatre parcours de l'arbre</h2>
+<table>
+<thead><tr><th>Parcours</th><th>Ordre</th><th>Résultat</th></tr></thead>
+<tbody>
+<tr><td>préfixe</td><td>racine, gauche, droit</td><td>A&#xa0;B&#xa0;D&#xa0;E&#xa0;G&#xa0;C&#xa0;F</td></tr>
+<tr><td>infixe</td><td>gauche, racine, droit</td><td>D&#xa0;B&#xa0;G&#xa0;E&#xa0;A&#xa0;C&#xa0;F</td></tr>
+<tr><td>suffixe</td><td>gauche, droit, racine</td><td>D&#xa0;G&#xa0;E&#xa0;B&#xa0;F&#xa0;C&#xa0;A</td></tr>
+<tr><td>en largeur</td><td>niveau par niveau</td><td>A&#xa0;B&#xa0;C&#xa0;D&#xa0;E&#xa0;F&#xa0;G</td></tr>
+</tbody>
+</table>
+
+<pre data-suite class="code" tabindex="0" data-langage="python"><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">infixe</span>(<span class="hljs-params">a</span>):
     <span class="hljs-keyword">if</span> a <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
         <span class="hljs-keyword">return</span> []
-    g, d = prefixe(a.gauche), prefixe(a.droit)
-    <span class="hljs-keyword">return</span> [a.valeur] + g + d
-
-b = Noeud(<span class="hljs-string">&quot;B&quot;</span>, Noeud(<span class="hljs-string">&quot;D&quot;</span>), Noeud(<span class="hljs-string">&quot;E&quot;</span>))
-c = Noeud(<span class="hljs-string">&quot;C&quot;</span>, <span class="hljs-literal">None</span>, Noeud(<span class="hljs-string">&quot;F&quot;</span>))
-arbre = Noeud(<span class="hljs-string">&quot;A&quot;</span>, b, c)
-<span class="hljs-built_in">print</span>(taille(arbre), hauteur(arbre))
-<span class="hljs-built_in">print</span>(prefixe(arbre))
+    g = infixe(a.gauche)
+    d = infixe(a.droit)
+    <span class="hljs-keyword">return</span> g + [a.valeur] + d
 </code></pre>
-<pre class="sortie" tabindex="0"><code>6 2
-['A', 'B', 'D', 'E', 'C', 'F']
-</code></pre>
-<p>Infixe : <code>g + [a.valeur] + d</code> ; suffixe : <code>g + d + [a.valeur]</code>.</p>
+<p>Le préfixe met <code>[a.valeur]</code> devant <code>g</code>, le suffixe derrière <code>d</code>.</p>
+<p><strong>En largeur</strong> : on enfile la racine. Tant que la file n'est pas vide, on défile un nœud, on note sa valeur, on enfile ses enfants.</p>
 </section>
 
 <section>
-<h2>L'arbre de l'exemple et ses parcours</h2>
-<svg class="schema" viewBox="0 0 230 120" width="230" height="120" role="img" aria-label="Arbre binaire : A a pour enfants B et C ; B a pour enfants D et E ; C a un enfant droit F.">
-<g stroke="#306998" stroke-width="1.5"><line x1="115" y1="18" x2="60" y2="58"/><line x1="115" y1="18" x2="170" y2="58"/><line x1="60" y1="58" x2="30" y2="100"/><line x1="60" y1="58" x2="90" y2="100"/><line x1="170" y1="58" x2="200" y2="100"/></g>
-<g fill="#fff" stroke="#306998" stroke-width="1.5"><circle cx="115" cy="18" r="13"/><circle cx="60" cy="58" r="13"/><circle cx="170" cy="58" r="13"/><circle cx="30" cy="100" r="13"/><circle cx="90" cy="100" r="13"/><circle cx="200" cy="100" r="13"/></g>
-<g font-family="Lato, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#1f2328"><text x="115" y="23">A</text><text x="60" y="63">B</text><text x="170" y="63">C</text><text x="30" y="105">D</text><text x="90" y="105">E</text><text x="200" y="105">F</text></g>
+<h2>Et si l'arbre est ordonné ? L'ABR</h2>
+<svg class="schema" viewBox="0 0 170 64" width="170" height="64" role="img" aria-label="Un arbre binaire de recherche : racine 12 ; à gauche 5, qui a pour enfants 2 et 9 ; à droite 18, qui a pour enfant gauche 15. Le chemin 12, 5, 9 est en trait épais : c'est la recherche de 9.">
+<g stroke="#306998" stroke-width="1.6"><line x1="85" y1="11" x2="140" y2="32"/><line x1="140" y1="32" x2="115" y2="53"/><line x1="40" y1="32" x2="15" y2="53"/></g>
+<g stroke="#1f2328" stroke-width="3.4"><line x1="85" y1="11" x2="40" y2="32"/><line x1="40" y1="32" x2="65" y2="53"/></g>
+<g fill="#fff" stroke="#306998" stroke-width="1.6"><circle cx="85" cy="11" r="10"/><circle cx="40" cy="32" r="10"/><circle cx="140" cy="32" r="10"/><circle cx="15" cy="53" r="10"/><circle cx="65" cy="53" r="10"/><circle cx="115" cy="53" r="10"/></g>
+<g font-family="Lato, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#1f2328"><text x="85" y="15">12</text><text x="40" y="36">5</text><text x="140" y="36">18</text><text x="15" y="57">2</text><text x="65" y="57">9</text><text x="115" y="57">15</text></g>
 </svg>
-<p>Racine A ; feuilles D, E, F ; taille 6 ; hauteur 2 (D, E et F sont à la profondeur 2) ; B est la racine du sous-arbre gauche.</p>
-<table>
-<thead><tr><th>Parcours</th><th>Règle</th><th>Ordre</th></tr></thead>
-<tbody>
-<tr><td>préfixe</td><td>racine, gauche, droit</td><td>A B D E C F</td></tr>
-<tr><td>infixe</td><td>gauche, racine, droit</td><td>D B E A C F</td></tr>
-<tr><td>suffixe</td><td>gauche, droit, racine</td><td>D E B F C A</td></tr>
-<tr><td>en largeur</td><td>niveau par niveau (avec une file)</td><td>A B C D E F</td></tr>
-</tbody>
-</table>
+<ul>
+<li>Pour <strong>chaque</strong> nœud, les valeurs du sous-arbre gauche sont plus petites, celles du sous-arbre droit plus grandes.</li>
+<li>Pour chercher 9 (en trait épais), on descend d'un seul côté : on visite au plus <em>h</em> + 1 nœuds. Code : <a href="https://babash.github.io/fiches-nsi/fiches/abr/">fiche des ABR</a>.</li>
+</ul>
 </section>
 
 <section class="erreurs">
 <h2>Erreurs fréquentes</h2>
 <ul>
-<li>Oublier le cas de l'arbre vide : <code>AttributeError: 'NoneType' object has no attribute 'gauche'</code>.</li>
-<li>Se tromper de convention pour la hauteur : ici un nœud seul a une hauteur 0 (et l'arbre vide −1) ; d'autres sujets prennent 1 : lire celle de l'énoncé.</li>
-<li>Confondre taille (nombre de nœuds) et hauteur (nombre d'arêtes du plus long chemin).</li>
-<li>Mélanger les parcours : le nom dit où est la racine : <strong>pré</strong>fixe avant, <strong>in</strong>fixe au milieu, <strong>suf</strong>fixe après.</li>
+<li>Confondre la <strong>taille</strong> (7 nœuds) et la <strong>hauteur</strong> (3 arêtes).</li>
+<li>Oublier le cas de base. Sur l'arbre vide, Python affiche <code>AttributeError: 'NoneType' object has no attribute 'gauche'</code>.</li>
+<li>Oublier qu'un sujet peut compter les nœuds (hauteur + 1).</li>
 </ul>
 </section>
 
 <section class="retenir">
 <h2>À retenir</h2>
 <ul>
-<li>Un arbre binaire est vide, ou un nœud avec un sous-arbre gauche et un droit.</li>
-<li>Les fonctions sur les arbres sont <strong>récursives</strong> : cas de base l'arbre vide, puis appels sur les deux sous-arbres.</li>
-<li>Taille = 1 + taille(gauche) + taille(droit) ; hauteur = 1 + max des deux hauteurs, avec −1 pour l'arbre vide (nœud seul : 0).</li>
-<li>Largeur : une file ; profondeur (préfixe, infixe, suffixe) : la récursivité.</li>
+<li>Le patron est toujours le même : cas de base, deux appels, on combine (<a href="https://babash.github.io/fiches-nsi/fiches/recursivite/">fiche « La récursivité »</a>). La somme renvoie <code>0</code> pour l'arbre vide, sinon <code>a.valeur + g + d</code>.</li>
+<li>Au bac, on lit aussi « fils », « SAG », « SAD », « étiquette ». Une méthode teste <code>self.sag&#xa0;!=&#xa0;None</code> avant <code>self.sag.niveau()</code> ; une interface donne <code>est_vide(arbre)</code>.</li>
 </ul>
 </section>
 
 <section class="eclair">
-<h2>Exercice éclair</h2>
-<p>Donner le parcours infixe et la hauteur de cet arbre :</p>
-<pre data-suite class="code" tabindex="0" data-langage="python"><code class="hljs language-python">a = Noeud(<span class="hljs-number">5</span>, Noeud(<span class="hljs-number">3</span>, Noeud(<span class="hljs-number">1</span>)), Noeud(<span class="hljs-number">8</span>))
-</code></pre>
-<details class="reponse"><summary>Réponse</summary>
-<div class="a-l-envers">Infixe : 1 3 5 8 (les valeurs sont dans l'ordre croissant : c'est un arbre binaire de recherche). Hauteur : 2 (avec la convention de la fiche : un nœud seul a une hauteur 0).</div>
+<h2>Je m'entraîne</h2>
+<ol>
+<li>Déroule <code>hauteur</code> sur l'ABR dessiné. Que renvoie-t-elle ?</li>
+<li>Donne le parcours préfixe de cet ABR.</li>
+<li>Où va 7 si on l'insère dans cet ABR ?</li>
+<li>Si 9 devient 13, est-ce encore un ABR ?</li>
+</ol>
+<p><strong>Pour aller au bout</strong> (babash.github.io/Babash-NSI-SNT) : le <a href="https://babash.github.io/quizz-nsi/revision.html?cours=arbres-binaires">cours-quiz</a>, le <a href="https://babash.github.io/Babash-NSI-SNT/nsi-terminale/fichiers/arbres-binaires-exercices-terminale/arbre/">TD</a> et le <a href="https://babash.github.io/Babash-NSI-SNT/nsi-terminale/fichiers/td-bac-arbres/">TD type bac</a> « Arbres binaires ».</p>
+<details class="reponse"><summary>Réponses</summary>
+<div class="a-l-envers"><ol>
+<li>2 : feuilles 0 ; 5 et 18 : 1 ; racine 1 + max(1, 1) = 2.</li>
+<li>12 5 2 9 18 15.</li>
+<li>7 &lt; 12, à gauche ; 7 &gt; 5, à droite ; 7 &lt; 9 : enfant gauche de 9.</li>
+<li>Non : 13 &gt; 12 serait à gauche de 12.</li>
+</ol></div>
 </details>
 </section>
 
