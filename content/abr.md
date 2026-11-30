@@ -23,9 +23,9 @@ mots_cles: [ABR, arbre binaire de recherche, clé, recherche, insertion, minimum
 <g font-family="Lato, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#1f2328"><text x="130" y="18">12</text><text x="85" y="46">5</text><text x="185" y="46">18</text><text x="60" y="74">2</text><text x="110" y="74">9</text><text x="160" y="74">15</text></g>
 <g font-family="Lato, Arial, sans-serif" font-size="11.5" fill="#1f2328"><text x="2" y="14">chercher 9 :</text><text x="2" y="27">9 &lt; 12, à gauche</text><text x="2" y="53">9 &gt; 5,</text><text x="2" y="66">à droite</text></g>
 </svg>
-<p>Conséquences : le <strong>parcours infixe</strong> donne les clés <strong>triées</strong> (2 5 9 12 15 18) ; pour <strong>chercher</strong> ou <strong>insérer</strong>, on descend d'un seul côté à chaque nœud, sur <strong>un seul chemin</strong>.</p>
+<p>Conséquences : le <strong>parcours infixe</strong> donne les clés <strong>triées</strong> (2&#xa0;5&#xa0;9&#xa0;12&#xa0;15&#xa0;18) ; pour <strong>chercher</strong> ou <strong>insérer</strong>, on descend d'un seul côté à chaque nœud, sur <strong>un seul chemin</strong>.</p>
 <p>C'est la recherche dichotomique, rangée dans un arbre.</p>
-<p>Clés toutes différentes ici ; un sujet peut mettre les égales à droite.</p>
+<p>Ici, clés toutes différentes (un sujet peut mettre les égales à droite).</p>
 </section>
 
 <section class="exemple">

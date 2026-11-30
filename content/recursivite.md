@@ -102,10 +102,10 @@ print(somme([3, 8, 1]))
 <section class="erreurs">
 <h2>Erreurs fréquentes</h2>
 <ul>
-<li>Oublier le cas de base, ou s'en éloigner (<code>factorielle(n + 1)</code>) : vers 1 000 appels en attente, Python s'arrête.</li>
+<li>Oublier le cas de base, ou s'en éloigner (<code>factorielle(n&#xa0;+&#xa0;1)</code>) : vers 1 000 appels en attente, Python s'arrête.</li>
 <li>Oublier le <code>return</code> devant l'appel récursif : la fonction renvoie <code>None</code>.</li>
 <li>Croire que les appels partagent la même variable <code>n</code> : chaque appel a la sienne.</li>
-<li>Sortir du domaine : <code>factorielle(-1)</code> n'atteint jamais <code>n == 0</code>.</li>
+<li>Sortir du domaine : <code>factorielle(-1)</code> n'atteint jamais <code>n&#xa0;==&#xa0;0</code>.</li>
 </ul>
 <pre data-suite data-erreur><code class="language-python">print(factorielle(-1))
 </code></pre>
@@ -131,8 +131,8 @@ print(somme([3, 8, 1]))
         return 1
     return 1 + mystere(n // 10)
 </code></pre>
+<p><strong>Pour aller au bout</strong> : <a href="https://babash.github.io/quizz-nsi/revision.html?cours=recursivite">cours-quiz</a> et <a href="https://babash.github.io/Babash-NSI-SNT/nsi-terminale/fichiers/td-bac-recursivite/">TD type bac</a> « Récursivité » ; fiches <a href="../arbres/">arbres</a>, <a href="../abr/">ABR</a>.</p>
 <details class="reponse"><summary>Réponse</summary>
 <div class="a-l-envers"><code>4</code> : 2026, 202, 20, 2. La fonction compte les chiffres d'un entier positif.</div>
 </details>
-<p><strong>Pour aller au bout</strong> : <a href="https://babash.github.io/quizz-nsi/revision.html?cours=recursivite">cours-quiz</a> et <a href="https://babash.github.io/Babash-NSI-SNT/nsi-terminale/fichiers/td-bac-recursivite/">TD type bac</a> « Récursivité » ; fiches <a href="../arbres/">arbres</a>, <a href="../abr/">ABR</a>.</p>
 </section>
