@@ -28,7 +28,7 @@ mots_cles: [arbre, arbre binaire, nœud, racine, feuille, nœud interne, sous-ar
 <g stroke="#306998" stroke-width="1.6"><line x1="170" y1="20" x2="106" y2="56"/><line x1="170" y1="20" x2="240" y2="56"/><line x1="106" y1="56" x2="80" y2="92"/><line x1="106" y1="56" x2="140" y2="92"/><line x1="140" y1="92" x2="115" y2="128"/><line x1="240" y1="56" x2="268" y2="92"/></g>
 <g stroke="#306998" stroke-width="1.6"><circle cx="170" cy="20" r="11.5" fill="#fff"/><circle cx="106" cy="56" r="11.5" fill="#fff"/><circle cx="240" cy="56" r="11.5" fill="#fff"/><circle cx="140" cy="92" r="11.5" fill="#fff"/><circle cx="80" cy="92" r="11.5" fill="#d6d9de"/><circle cx="115" cy="128" r="11.5" fill="#d6d9de"/><circle cx="268" cy="92" r="11.5" fill="#d6d9de"/></g>
 <g font-family="Lato, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#1f2328"><text x="170" y="25">A</text><text x="106" y="61">B</text><text x="240" y="61">C</text><text x="80" y="97">D</text><text x="140" y="97">E</text><text x="115" y="133">G</text><text x="268" y="97">F</text></g>
-<g font-family="Lato, Arial, sans-serif" font-size="11.5" fill="#1f2328"><text x="186" y="17">racine</text><text x="207" y="34">arête</text><text x="130" y="132">feuille</text><text x="115" y="155" text-anchor="middle">sous-arbre gauche de A</text><text x="253" y="120" text-anchor="middle">sous-arbre</text><text x="253" y="132" text-anchor="middle">droit de A</text></g>
+<g font-family="Lato, Arial, sans-serif" font-size="12" fill="#1f2328"><text x="186" y="17">racine</text><text x="207" y="34">arête</text><text x="130" y="132">feuille</text><text x="115" y="155" text-anchor="middle">sous-arbre gauche de A</text><text x="253" y="120" text-anchor="middle">sous-arbre</text><text x="253" y="132" text-anchor="middle">droit de A</text></g>
 <g font-family="Lato, Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#1f2328"><text x="10" y="24">0</text><text x="10" y="60">1</text><text x="10" y="96">2</text><text x="10" y="132">3</text><text x="12" y="155">prof.</text></g>
 <g stroke="#1f2328" stroke-width="1.2" fill="none"><path d="M28 22 V126"/><path d="M24 28 L28 21 L32 28"/><path d="M24 120 L28 127 L32 120"/></g>
 <text x="42" y="74" font-family="Lato, Arial, sans-serif" font-size="11.5" fill="#1f2328" text-anchor="middle" transform="rotate(-90 42 74)">hauteur 3</text>
@@ -67,13 +67,13 @@ B = Noeud("B", Noeud("D"), Noeud("E", Noeud("G")))
 a = Noeud("A", B, Noeud("C", None, Noeud("F")))
 </code></pre>
 <table>
-<thead><tr><th>Déroulé</th><th>taille = 1 + g + d</th><th>hauteur = 1 + max(g, d)</th></tr></thead>
+<thead><tr><th>Nœud</th><th>taille = 1 + g + d</th><th>hauteur = 1 + max(g, d)</th></tr></thead>
 <tbody>
-<tr><td>D, G, F</td><td>1 + 0 + 0 = 1</td><td>1 + max(−1, −1) = 0</td></tr>
-<tr><td>E</td><td>1 + 1 + 0 = 2</td><td>1 + max(0, −1) = 1</td></tr>
-<tr><td>B</td><td>1 + 1 + 2 = 4</td><td>1 + max(0, 1) = 2</td></tr>
-<tr><td>C</td><td>1 + 0 + 1 = 2</td><td>1 + max(−1, 0) = 1</td></tr>
-<tr><td>A</td><td>1 + 4 + 2 = <strong>7</strong></td><td>1 + max(2, 1) = <strong>3</strong></td></tr>
+<tr><td>D, G, F</td><td>1&#xa0;+&#xa0;0&#xa0;+&#xa0;0&#xa0;=&#xa0;1</td><td>1&#xa0;+ max(−1,−1)&#xa0;=&#xa0;0</td></tr>
+<tr><td>E</td><td>1&#xa0;+&#xa0;1&#xa0;+&#xa0;0&#xa0;=&#xa0;2</td><td>1&#xa0;+ max(0,−1)&#xa0;=&#xa0;1</td></tr>
+<tr><td>B</td><td>1&#xa0;+&#xa0;1&#xa0;+&#xa0;2&#xa0;=&#xa0;4</td><td>1&#xa0;+ max(0,1)&#xa0;=&#xa0;2</td></tr>
+<tr><td>C</td><td>1&#xa0;+&#xa0;0&#xa0;+&#xa0;1&#xa0;=&#xa0;2</td><td>1&#xa0;+ max(−1,0)&#xa0;=&#xa0;1</td></tr>
+<tr><td>A</td><td>1&#xa0;+&#xa0;4&#xa0;+&#xa0;2&#xa0;=&#xa0;<strong>7</strong></td><td>1&#xa0;+ max(2,1)&#xa0;=&#xa0;<strong>3</strong></td></tr>
 </tbody>
 </table>
 </section>
@@ -83,10 +83,10 @@ a = Noeud("A", B, Noeud("C", None, Noeud("F")))
 <table>
 <thead><tr><th>Parcours</th><th>Ordre</th><th>Résultat</th></tr></thead>
 <tbody>
-<tr><td>préfixe</td><td>racine, gauche, droit</td><td>A B D E G C F</td></tr>
-<tr><td>infixe</td><td>gauche, racine, droit</td><td>D B G E A C F</td></tr>
-<tr><td>suffixe</td><td>gauche, droit, racine</td><td>D G E B F C A</td></tr>
-<tr><td>en largeur</td><td>niveau par niveau</td><td>A B C D E F G</td></tr>
+<tr><td>préfixe</td><td>racine, gauche, droit</td><td>A&#xa0;B&#xa0;D&#xa0;E&#xa0;G&#xa0;C&#xa0;F</td></tr>
+<tr><td>infixe</td><td>gauche, racine, droit</td><td>D&#xa0;B&#xa0;G&#xa0;E&#xa0;A&#xa0;C&#xa0;F</td></tr>
+<tr><td>suffixe</td><td>gauche, droit, racine</td><td>D&#xa0;G&#xa0;E&#xa0;B&#xa0;F&#xa0;C&#xa0;A</td></tr>
+<tr><td>en largeur</td><td>niveau par niveau</td><td>A&#xa0;B&#xa0;C&#xa0;D&#xa0;E&#xa0;F&#xa0;G</td></tr>
 </tbody>
 </table>
 <pre data-suite><code class="language-python">def infixe(a):
