@@ -122,14 +122,14 @@ def hauteur(a):
 <h2>À retenir</h2>
 <ul>
 <li>Toute fonction sur un arbre suit ce patron : cas de base, deux appels, on combine. La somme renvoie <code>0</code> pour l'arbre vide, sinon <code>a.valeur + g + d</code>.</li>
-<li>Au bac, on dit aussi « fils », « SAG » et « SAD », « étiquette ». Une fonction peut être une méthode : on teste <code>self.sag != None</code> avant d'appeler <code>self.sag.niveau()</code>. Ou on reçoit une interface : <code>est_vide(arbre)</code>, <code>arbre_gauche(arbre)</code>.</li>
+<li>Au bac, on dit aussi « fils », « SAG » et « SAD », « étiquette ». Une fonction peut être une méthode : on teste <code>self.sag&#xa0;!=&#xa0;None</code> avant d'appeler <code>self.sag.niveau()</code>. Ou on reçoit une interface : <code>est_vide(arbre)</code>, <code>arbre_gauche(arbre)</code>.</li>
 </ul>
 </section>
 
 <section class="eclair">
 <h2>Je m'entraîne</h2>
 <ol>
-<li>ABR dessiné : déroule <code>hauteur</code> depuis les feuilles. Que renvoie-t-elle ?</li>
+<li>Déroule <code>hauteur</code> sur l'ABR dessiné. Que renvoie-t-elle ?</li>
 <li>Donne le parcours préfixe de cet ABR.</li>
 <li>Où va 7 si on l'insère dans cet ABR ?</li>
 <li>Si 9 devient 13, est-ce encore un ABR ?</li>
@@ -140,7 +140,7 @@ def hauteur(a):
 <li>Feuilles : 0. Nœuds 5 et 18 : 1. Racine : 1 + max(1, 1) = 2.</li>
 <li>12 5 2 9 18 15.</li>
 <li>7 &lt; 12, à gauche ; 7 &gt; 5, à droite ; 7 &lt; 9 : enfant gauche de 9.</li>
-<li>Non : 13 &gt; 12, mais 13 serait dans le sous-arbre gauche de 12.</li>
+<li>Non : 13 &gt; 12, mais il est à gauche de 12.</li>
 </ol></div>
 </details>
 </section>

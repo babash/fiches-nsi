@@ -66,7 +66,7 @@ print(rechercher(abr, 9), rechercher(abr, 10))
 </code></pre>
 <pre class="sortie"><code>True False
 </code></pre>
-<p>La nouvelle clé devient toujours une <strong>feuille</strong>, là où la recherche s'arrête.</p>
+<p>La nouvelle clé devient toujours une <strong>feuille</strong>, là où la recherche s'arrête. Insérer 7 : 7 &lt; 12, 7 &gt; 5, 7 &lt; 9 ; 7 devient l'enfant gauche de 9.</p>
 <p>Au bac, lis la classe de l'énoncé : l'ordre des paramètres peut changer (<code>Noeud(g, v, d)</code>), et l'insertion peut renvoyer un nouveau nœud au lieu de modifier l'arbre.</p>
 </section>
 
