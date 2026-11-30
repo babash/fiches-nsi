@@ -92,11 +92,11 @@ def taille(a):
     d = taille(a.droit)    # appel à droite
     return 1 + g + d
 </code></pre>
-<p><strong>L'arbre des appels</strong> de <code>taille</code> sur l'arbre 5 (3, 8) : on descend, puis les résultats remontent.</p>
+<p><strong>L'arbre des appels</strong> de <code>taille</code> sur l'arbre de racine 5 et de feuilles 3 et 8 : on descend, puis les résultats remontent.</p>
 <ul>
-<li><code>taille</code> sur le nœud 5 renvoie 1 + 1 + 1 = 3.
+<li><code>taille</code> sur le nœud 5 renvoie 1&#xa0;+&#xa0;1&#xa0;+&#xa0;1&#xa0;=&#xa0;3.
 <ul>
-<li>Sur les nœuds 3 et 8 : 1 + 0 + 0 = 1, car leurs appels sur <code>None</code> renvoient 0.</li>
+<li>Sur les nœuds 3 et 8 : 1&#xa0;+&#xa0;0&#xa0;+&#xa0;0&#xa0;=&#xa0;1, car leurs appels sur <code>None</code> renvoient 0.</li>
 </ul></li>
 </ul>
 <p>Il y a 7 appels : 3 sur des nœuds, 4 sur l'arbre vide.</p>
