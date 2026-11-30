@@ -34,18 +34,17 @@ mots_cles: [arbre, arbre binaire, nœud, racine, feuille, nœud interne, sous-ar
 <text x="46" y="74" font-family="Lato, Arial, sans-serif" font-size="11.5" fill="#1f2328" text-anchor="middle" transform="rotate(-90 46 74)">hauteur 3</text>
 </svg>
 <ul>
-<li>Une <strong>feuille</strong> n'a pas d'enfant : D, G, F. Les autres nœuds sont <strong>internes</strong>.</li>
+<li>D, G et F n'ont pas d'enfant : ce sont des <strong>feuilles</strong>. Les autres sont <strong>internes</strong>.</li>
 <li>B est l'<strong>enfant gauche</strong> de A ; A est le <strong>parent</strong> de B.</li>
-<li>La <strong>profondeur</strong> de E est 2 : deux arêtes la séparent de la racine.</li>
-<li>La taille vaut 7. La hauteur vaut 3 : c'est le chemin A, B, E, G.</li>
-<li>On range en arbre des dossiers ou une famille. Une expression comme (3 + 4) × 2 est un arbre binaire.</li>
+<li>La <strong>profondeur</strong> de E est 2 (deux arêtes depuis la racine).</li>
+<li>Une expression comme (3 + 4) × 2 est un arbre binaire.</li>
 <li><strong>Encadrement</strong> : <em>h</em> + 1 ≤ <em>n</em> ≤ 2<sup><em>h</em>+1</sup> − 1 (ici 4 ≤ 7 ≤ 15). Un arbre filiforme a <em>h</em> = <em>n</em> − 1 ; un arbre équilibré, <em>h</em> ≈ log<sub>2</sub>(<em>n</em>).</li>
 </ul>
 </section>
 
 <section class="exemple">
 <h2>Un arbre est récursif</h2>
-<p>L'arbre vide est <code>None</code>. Un nœud est un objet <code>Noeud</code> (appelé <code>ArbreBinaire</code> dans certains TD).</p>
+<p>L'arbre vide est <code>None</code>. Un nœud est un objet <code>Noeud</code> (ou <code>ArbreBinaire</code>). Une feuille s'écrit <code>Noeud(3)</code> ; l'arbre de racine 5 et de feuilles 3 et 8, <code>Noeud(5, Noeud(3), Noeud(8))</code>.</p>
 <pre><code class="language-python">class Noeud:
     def __init__(self, valeur, g=None, d=None):
         self.valeur = valeur
@@ -90,17 +89,24 @@ def hauteur(a):
 </tbody>
 </table>
 
-<p>Le code suit le même patron, avec <code>[]</code> pour l'arbre vide. L'infixe renvoie <code>g + [a.valeur] + d</code> ; la racine passe devant (préfixe) ou derrière (suffixe).</p>
-<p><strong>En largeur</strong>, on utilise une file. On enfile la racine. Tant que la file n'est pas vide, on défile un nœud, on note sa valeur et on enfile ses sous-arbres non vides.</p>
+<pre data-suite><code class="language-python">def infixe(a):
+    if a is None:
+        return []
+    g = infixe(a.gauche)
+    d = infixe(a.droit)
+    return g + [a.valeur] + d
+</code></pre>
+<p>Le préfixe met <code>[a.valeur]</code> devant <code>g</code>, le suffixe derrière <code>d</code>.</p>
+<p><strong>En largeur</strong> : on enfile la racine. Tant que la file n'est pas vide, on défile un nœud, on note sa valeur, on enfile ses enfants.</p>
 </section>
 
 <section>
 <h2>Et si l'arbre est ordonné ? L'ABR</h2>
-<svg class="schema" viewBox="0 0 170 74" width="170" height="74" role="img" aria-label="Un arbre binaire de recherche : racine 12 ; à gauche 5, qui a pour enfants 2 et 9 ; à droite 18, qui a pour enfant gauche 15. Le chemin 12, 5, 9 est en trait épais : c'est la recherche de 9.">
-<g stroke="#306998" stroke-width="1.6"><line x1="85" y1="12" x2="140" y2="37"/><line x1="140" y1="37" x2="115" y2="62"/><line x1="40" y1="37" x2="15" y2="62"/></g>
-<g stroke="#1f2328" stroke-width="3.4"><line x1="85" y1="12" x2="40" y2="37"/><line x1="40" y1="37" x2="65" y2="62"/></g>
-<g fill="#fff" stroke="#306998" stroke-width="1.6"><circle cx="85" cy="12" r="11"/><circle cx="40" cy="37" r="11"/><circle cx="140" cy="37" r="11"/><circle cx="15" cy="62" r="11"/><circle cx="65" cy="62" r="11"/><circle cx="115" cy="62" r="11"/></g>
-<g font-family="Lato, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#1f2328"><text x="85" y="16">12</text><text x="40" y="41">5</text><text x="140" y="41">18</text><text x="15" y="66">2</text><text x="65" y="66">9</text><text x="115" y="66">15</text></g>
+<svg class="schema" viewBox="0 0 170 64" width="170" height="64" role="img" aria-label="Un arbre binaire de recherche : racine 12 ; à gauche 5, qui a pour enfants 2 et 9 ; à droite 18, qui a pour enfant gauche 15. Le chemin 12, 5, 9 est en trait épais : c'est la recherche de 9.">
+<g stroke="#306998" stroke-width="1.6"><line x1="85" y1="11" x2="140" y2="32"/><line x1="140" y1="32" x2="115" y2="53"/><line x1="40" y1="32" x2="15" y2="53"/></g>
+<g stroke="#1f2328" stroke-width="3.4"><line x1="85" y1="11" x2="40" y2="32"/><line x1="40" y1="32" x2="65" y2="53"/></g>
+<g fill="#fff" stroke="#306998" stroke-width="1.6"><circle cx="85" cy="11" r="10"/><circle cx="40" cy="32" r="10"/><circle cx="140" cy="32" r="10"/><circle cx="15" cy="53" r="10"/><circle cx="65" cy="53" r="10"/><circle cx="115" cy="53" r="10"/></g>
+<g font-family="Lato, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#1f2328"><text x="85" y="15">12</text><text x="40" y="36">5</text><text x="140" y="36">18</text><text x="15" y="57">2</text><text x="65" y="57">9</text><text x="115" y="57">15</text></g>
 </svg>
 <ul>
 <li>Pour <strong>chaque</strong> nœud, les valeurs du sous-arbre gauche sont plus petites, celles du sous-arbre droit plus grandes.</li>
@@ -113,16 +119,15 @@ def hauteur(a):
 <ul>
 <li>Confondre la <strong>taille</strong> (7 nœuds) et la <strong>hauteur</strong> (3 arêtes).</li>
 <li>Oublier le cas de base. Sur l'arbre vide, Python affiche <code>AttributeError: 'NoneType' object has no attribute 'gauche'</code>.</li>
-<li>Garder la convention du cours quand le sujet compte les nœuds : la hauteur est décalée de 1.</li>
-<li>Se tromper d'ordre : le nom dit où va la racine (<strong>pré</strong>, <strong>in</strong>, <strong>suf</strong>).</li>
+<li>Oublier qu'un sujet peut compter les nœuds (hauteur + 1).</li>
 </ul>
 </section>
 
 <section class="retenir">
 <h2>À retenir</h2>
 <ul>
-<li>Toute fonction sur un arbre suit ce patron : cas de base, deux appels, on combine. La somme renvoie <code>0</code> pour l'arbre vide, sinon <code>a.valeur + g + d</code>.</li>
-<li>Au bac, on dit aussi « fils », « SAG » et « SAD », « étiquette ». Une fonction peut être une méthode : on teste <code>self.sag&#xa0;!=&#xa0;None</code> avant d'appeler <code>self.sag.niveau()</code>. Ou on reçoit une interface : <code>est_vide(arbre)</code>, <code>arbre_gauche(arbre)</code>.</li>
+<li>Le patron est toujours le même : cas de base, deux appels, on combine (<a href="https://babash.github.io/fiches-nsi/fiches/recursivite/">fiche « La récursivité »</a>). La somme renvoie <code>0</code> pour l'arbre vide, sinon <code>a.valeur + g + d</code>.</li>
+<li>Au bac, on lit aussi « fils », « SAG », « SAD », « étiquette ». Une méthode teste <code>self.sag&#xa0;!=&#xa0;None</code> avant <code>self.sag.niveau()</code> ; une interface donne <code>est_vide(arbre)</code>.</li>
 </ul>
 </section>
 
@@ -137,10 +142,10 @@ def hauteur(a):
 <p><strong>Pour aller au bout</strong> (babash.github.io/Babash-NSI-SNT) : le <a href="https://babash.github.io/quizz-nsi/revision.html?cours=arbres-binaires">cours-quiz</a>, le <a href="https://babash.github.io/Babash-NSI-SNT/nsi-terminale/fichiers/arbres-binaires-exercices-terminale/arbre/">TD</a> et le <a href="https://babash.github.io/Babash-NSI-SNT/nsi-terminale/fichiers/td-bac-arbres/">TD type bac</a> « Arbres binaires ».</p>
 <details class="reponse"><summary>Réponses</summary>
 <div class="a-l-envers"><ol>
-<li>Feuilles : 0. Nœuds 5 et 18 : 1. Racine : 1 + max(1, 1) = 2.</li>
+<li>2 : feuilles 0 ; 5 et 18 : 1 ; racine 1 + max(1, 1) = 2.</li>
 <li>12 5 2 9 18 15.</li>
 <li>7 &lt; 12, à gauche ; 7 &gt; 5, à droite ; 7 &lt; 9 : enfant gauche de 9.</li>
-<li>Non : 13 &gt; 12, mais il est à gauche de 12.</li>
+<li>Non : 13 &gt; 12 serait à gauche de 12.</li>
 </ol></div>
 </details>
 </section>

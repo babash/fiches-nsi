@@ -27,7 +27,7 @@ mots_cles: [récursivité, récursif, fonction récursive, cas de base, appel r�
 <pre><code class="language-python">def fact(n):
     if n == 0:             # cas de base
         return 1
-    return n * fact(n - 1) # plus petit
+    return n * fact(n - 1) # appel récursif
 
 print(fact(4))
 </code></pre>
