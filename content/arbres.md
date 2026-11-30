@@ -120,6 +120,7 @@ a = Noeud("A", B, Noeud("C", None, Noeud("F")))
 <li>Confondre <strong>taille</strong> (nœuds : 7) et <strong>hauteur</strong> (arêtes : 3).</li>
 <li>Oublier le cas de base : <code>AttributeError</code> sur <code>None</code>.</li>
 <li>Mélanger les conventions : hauteur décalée de 1.</li>
+<li>Oublier un des deux appels : une partie de l'arbre est oubliée.</li>
 <li>Ordre : racine avant (<strong>pré</strong>), au milieu (<strong>in</strong>), après (<strong>suf</strong>).</li>
 </ul>
 </section>
