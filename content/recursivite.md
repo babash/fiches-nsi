@@ -33,6 +33,7 @@ print(fact(4))
 </code></pre>
 <pre class="sortie"><code>24
 </code></pre>
+<p>À la main : fact(4) = 4 × fact(3) = 4 × 3 × fact(2) = … = 4 × 3 × 2 × 1 × fact(0) = 24. Chaque appel a son propre <code>n</code> : 4 dans <code>fact(4)</code>, 3 dans <code>fact(3)</code>…</p>
 </section>
 
 <section class="trace">
@@ -47,15 +48,19 @@ print(fact(4))
 <tr><td><code>fact(0)</code></td><td>rien : cas de base</td><td>1</td></tr>
 </tbody>
 </table>
-<p>On lit « attend » de haut en bas : la pile grandit. Puis on lit « renvoie » de bas en haut : la pile se vide.</p>
-<svg class="schema" viewBox="0 0 230 104" width="230" height="104" role="img" aria-label="La pile d'appels au moment le plus profond de fact(4) : de bas en haut, fact(4), fact(3), fact(2), fact(1), fact(0). fact(0), au sommet, est le cas de base : il finit le premier. Les autres attendent.">
-<text x="4" y="11" font-family="Lato, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1f2328">La pile d'appels, au plus profond</text>
-<g fill="#fff" stroke="#306998" stroke-width="1.5"><rect x="4" y="16" width="84" height="17"/><rect x="4" y="33" width="84" height="17"/><rect x="4" y="50" width="84" height="17"/><rect x="4" y="67" width="84" height="17"/><rect x="4" y="84" width="84" height="17"/></g>
-<g font-family="Fira Code, DejaVu Sans Mono, monospace" font-size="11.5" text-anchor="middle" fill="#1f2328"><text x="46" y="28.5">fact(0)</text><text x="46" y="45.5">fact(1)</text><text x="46" y="62.5">fact(2)</text><text x="46" y="79.5">fact(3)</text><text x="46" y="96.5">fact(4)</text></g>
-<g stroke="#1f2328" stroke-width="1.3" fill="none"><path d="M94 25 H104"/><path d="M94 76 H104"/></g>
-<g font-family="Lato, Arial, sans-serif" font-size="11.5" fill="#1f2328"><text x="108" y="22">sommet : le cas de</text><text x="108" y="35">base, fini en premier</text><text x="108" y="72">en attente : chacun</text><text x="108" y="85">attend celui du dessus</text></g>
+<p>On lit « attend » de haut en bas : la pile grandit. Puis on lit « renvoie » de bas en haut : la pile se vide. Ci-dessous, chaque case <em>n</em> est un appel <code>fact(n)</code> en attente. Sous chaque pile : un nouvel appel, puis la valeur que l'appel retiré vient de renvoyer.</p>
+<svg class="schema" viewBox="0 0 296 124" width="296" height="124" role="img" aria-label="La pile d'appels de fact(4), en dix étapes de gauche à droite. Elle monte : fact(4), puis fact(3), fact(2), fact(1) s'empilent, jusqu'à fact(0), le cas de base. Puis elle redescend : fact(0) renvoie 1, fact(1) renvoie 1, fact(2) renvoie 2, fact(3) renvoie 6, et fact(4) renvoie 24 : la pile est vide.">
+<g fill="#fff" stroke="#306998" stroke-width="1.3"><rect x="4" y="70" width="25" height="14"/><rect x="33" y="70" width="25" height="14"/><rect x="33" y="56" width="25" height="14"/><rect x="62" y="70" width="25" height="14"/><rect x="62" y="56" width="25" height="14"/><rect x="62" y="42" width="25" height="14"/><rect x="91" y="70" width="25" height="14"/><rect x="91" y="56" width="25" height="14"/><rect x="91" y="42" width="25" height="14"/><rect x="91" y="28" width="25" height="14"/><rect x="120" y="70" width="25" height="14"/><rect x="120" y="56" width="25" height="14"/><rect x="120" y="42" width="25" height="14"/><rect x="120" y="28" width="25" height="14"/><rect x="120" y="14" width="25" height="14"/><rect x="149" y="70" width="25" height="14"/><rect x="149" y="56" width="25" height="14"/><rect x="149" y="42" width="25" height="14"/><rect x="149" y="28" width="25" height="14"/><rect x="178" y="70" width="25" height="14"/><rect x="178" y="56" width="25" height="14"/><rect x="178" y="42" width="25" height="14"/><rect x="207" y="70" width="25" height="14"/><rect x="207" y="56" width="25" height="14"/><rect x="236" y="70" width="25" height="14"/></g>
+<g font-family="Fira Code, DejaVu Sans Mono, monospace" font-size="11" text-anchor="middle" fill="#1f2328"><text x="16.5" y="80.5">4</text><text x="45.5" y="80.5">4</text><text x="45.5" y="66.5">3</text><text x="74.5" y="80.5">4</text><text x="74.5" y="66.5">3</text><text x="74.5" y="52.5">2</text><text x="103.5" y="80.5">4</text><text x="103.5" y="66.5">3</text><text x="103.5" y="52.5">2</text><text x="103.5" y="38.5">1</text><text x="132.5" y="80.5">4</text><text x="132.5" y="66.5">3</text><text x="132.5" y="52.5">2</text><text x="132.5" y="38.5">1</text><text x="132.5" y="24.5">0</text><text x="161.5" y="80.5">4</text><text x="161.5" y="66.5">3</text><text x="161.5" y="52.5">2</text><text x="161.5" y="38.5">1</text><text x="190.5" y="80.5">4</text><text x="190.5" y="66.5">3</text><text x="190.5" y="52.5">2</text><text x="219.5" y="80.5">4</text><text x="219.5" y="66.5">3</text><text x="248.5" y="80.5">4</text></g>
+<g font-family="Lato, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#1f2328"><text x="16.5" y="97">appel</text><text x="45.5" y="97">appel</text><text x="74.5" y="97">appel</text><text x="103.5" y="97">appel</text><text x="132.5" y="97">base</text><text x="161.5" y="97">→ 1</text><text x="190.5" y="97">→ 1</text><text x="219.5" y="97">→ 2</text><text x="248.5" y="97">→ 6</text><text x="277.5" y="97">→ 24</text></g>
+<g stroke="#1f2328" stroke-width="1.2" fill="none"><path d="M6 106 H140"/><path d="M135 102 L141 106 L135 110"/><path d="M152 106 H290"/><path d="M285 102 L291 106 L285 110"/></g>
+<g font-family="Lato, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1f2328"><text x="73" y="120">la pile monte</text><text x="221" y="120">puis redescend</text></g>
 </svg>
-<p><strong>Pourquoi elle s'arrête</strong> : à chaque appel, <code>n</code> diminue de 1. Un entier positif ou nul finit donc par valoir 0, le cas de base : c'est la <strong>terminaison</strong>.</p>
+<p><strong>Pourquoi elle s'arrête</strong> : à chaque appel, <code>n</code> diminue de 1. Un entier positif ou nul finit donc par valoir 0, le cas de base : c'est la <strong>terminaison</strong>. La règle : chaque appel doit se rapprocher du cas de base, sinon la fonction ne s'arrête pas. Avec <code>fact(-1)</code>, <code>n</code> ne vaut jamais 0 : la pile monte sans fin, et Python s'arrête vers 1&#xa0;000 appels en attente.</p>
+<pre data-suite data-erreur><code class="language-python">print(fact(-1))
+</code></pre>
+<pre class="sortie"><code>RecursionError: maximum recursion depth exceeded
+</code></pre>
 </section>
 
 <section class="exemple">
@@ -76,7 +81,6 @@ compte_rebours(2)
 
 <section class="exemple">
 <h2>Récursif ou boucle</h2>
-<p>Le même calcul s'écrit aussi avec une boucle :</p>
 <pre data-suite><code class="language-python">def fact_boucle(n):
     r = 1
     for i in range(1, n + 1):
@@ -87,7 +91,7 @@ compte_rebours(2)
 
 <section class="exemple">
 <h2>Sur un arbre : deux appels</h2>
-<p>L'arbre vide est <code>None</code> ; un nœud est un objet <code>Noeud</code>, comme dans la fiche « Les arbres binaires ».</p>
+<p>Un nœud est un objet <code>Noeud</code>, comme dans la fiche des arbres.</p>
 <pre data-suite><code class="language-python">def taille(a):
     if a is None:          # cas de base
         return 0
@@ -103,19 +107,6 @@ compte_rebours(2)
 </ul></li>
 </ul>
 <p>Il y a 7 appels : 3 sur des nœuds, 4 sur l'arbre vide. Pour <em>n</em> nœuds, il y en a 2<em>n</em>&#xa0;+&#xa0;1.</p>
-</section>
-
-<section class="erreurs">
-<h2>Erreurs fréquentes</h2>
-<ul>
-<li>Oublier le cas de base, ou s'en éloigner (<code>fact(n&#xa0;+&#xa0;1)</code>) : vers 1&#xa0;000 appels en attente, Python s'arrête.</li>
-<li>Oublier <code>return</code> devant l'appel : la fonction renvoie <code>None</code>.</li>
-<li>Sortir du domaine : <code>fact(-1)</code> n'atteint jamais <code>n&#xa0;==&#xa0;0</code>.</li>
-</ul>
-<pre data-suite data-erreur><code class="language-python">print(fact(-1))
-</code></pre>
-<pre class="sortie"><code>RecursionError: maximum recursion depth exceeded
-</code></pre>
 </section>
 
 <section class="retenir">
