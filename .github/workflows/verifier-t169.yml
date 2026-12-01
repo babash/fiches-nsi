@@ -1,0 +1,58 @@
+name: Vérifier la branche T169 (sans publier)
+
+on:
+  push:
+    branches: [ atelier/t169-fiches-arbres-verif ]
+
+permissions:
+  contents: read
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+        cache: 'npm'
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.13'
+    - run: npm ci
+    - run: npm test
+    - run: node scripts/generate-static.js
+    - uses: actions/upload-artifact@v4
+      with:
+        name: pdf-t169
+        path: dist/fiches/arbres.pdf
+    - name: Images des PDF dans le journal
+      run: |
+        sudo apt-get install -y -qq poppler-utils > /dev/null 2>&1 || true
+        which pdftoppm
+        for f in $(ls dist/fiches/*.pdf | xargs -n1 basename | sed 's/.pdf$//'); do
+          echo "PAGES $f $(pdfinfo dist/fiches/$f.pdf | grep Pages | awk '{print $2}')"
+        done
+        for f in arbres; do
+          pdftoppm -r 90 -png dist/fiches/$f.pdf /tmp/$f
+          base64 -w 3000 /tmp/$f-1.png | sed "s/^/IMG-$f /"
+        done
+    - name: Liens des PDF
+      run: |
+        python3 - <<'PY'
+        import re, zlib
+        import glob, os
+        for f in sorted(os.path.basename(x)[:-4] for x in glob.glob('dist/fiches/*.pdf')):
+            d = open('dist/fiches/%s.pdf' % f, 'rb').read()
+            u = set(re.findall(rb'/URI\s*\(([^)]*)\)', d))
+            for s in re.findall(rb'stream\r?\n(.*?)\r?\nendstream', d, re.S):
+                try:
+                    u |= set(re.findall(rb'/URI\s*\(([^)]*)\)', zlib.decompress(s)))
+                except Exception:
+                    pass
+            u = sorted(x.decode() for x in u)
+            loc = [x for x in u if 'localhost' in x]
+            print('LIENS', f, len(u), 'localhost', len(loc))
+            for x in (u if f == 'arbres' else loc):
+                print('  ', x)
+        PY
