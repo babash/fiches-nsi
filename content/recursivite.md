@@ -16,9 +16,9 @@ mots_cles: [récursivité, récursif, fonction récursive, cas de base, appel r�
 <li>un <strong>cas de base</strong>, résolu sans appel : il arrête la récursion ;</li>
 <li>un <strong>appel récursif</strong> sur un problème <strong>plus petit</strong>.</li>
 </ul>
-<p>Chaque appel a <strong>ses propres variables</strong>. Les appels en attente sont rangés dans la <strong>pile d'appels</strong> : le dernier appelé est le premier à finir.</p>
+<p>Chaque appel a <strong>ses propres variables</strong>. Les appels en attente forment la <strong>pile d'appels</strong>.</p>
 <p><strong>Pour l'écrire</strong>, on traite le cas de base. Puis on suppose que l'appel sur le problème plus petit marche, et on s'en sert.</p>
-<p>Elle sert pour la factorielle, le tri fusion et les arbres.</p>
+<p>Elle sert pour la factorielle, le tri fusion, les arbres et le parcours en profondeur d'un graphe.</p>
 </section>
 
 <section class="exemple">
@@ -33,6 +33,7 @@ print(fact(4))
 </code></pre>
 <pre class="sortie"><code>24
 </code></pre>
+<p>À la main : fact(4) = 4 × fact(3) = 4 × 3 × fact(2) = … = 4 × 3 × 2 × 1 × fact(0) = 24. Chaque appel a son propre <code>n</code> : 4 dans <code>fact(4)</code>, 3 dans <code>fact(3)</code>…</p>
 </section>
 
 <section class="trace">
@@ -47,7 +48,19 @@ print(fact(4))
 <tr><td><code>fact(0)</code></td><td>rien : cas de base</td><td>1</td></tr>
 </tbody>
 </table>
-<p>On lit « attend » de haut en bas : la pile grandit. Puis on lit « renvoie » de bas en haut : la pile se vide.</p>
+<p>On lit « attend » de haut en bas : la pile grandit. Puis on lit « renvoie » de bas en haut : la pile se vide. Ci-dessous, chaque case <em>n</em> est un appel <code>fact(n)</code> en attente. Sous chaque pile : un nouvel appel, puis la valeur que l'appel retiré vient de renvoyer.</p>
+<svg class="schema" viewBox="0 0 296 124" width="296" height="124" role="img" aria-label="La pile d'appels de fact(4), en dix étapes de gauche à droite. Elle monte : fact(4), puis fact(3), fact(2), fact(1) s'empilent, jusqu'à fact(0), le cas de base. Puis elle redescend : fact(0) renvoie 1, fact(1) renvoie 1, fact(2) renvoie 2, fact(3) renvoie 6, et fact(4) renvoie 24 : la pile est vide.">
+<g fill="#fff" stroke="#306998" stroke-width="1.3"><rect x="4" y="70" width="25" height="14"/><rect x="33" y="70" width="25" height="14"/><rect x="33" y="56" width="25" height="14"/><rect x="62" y="70" width="25" height="14"/><rect x="62" y="56" width="25" height="14"/><rect x="62" y="42" width="25" height="14"/><rect x="91" y="70" width="25" height="14"/><rect x="91" y="56" width="25" height="14"/><rect x="91" y="42" width="25" height="14"/><rect x="91" y="28" width="25" height="14"/><rect x="120" y="70" width="25" height="14"/><rect x="120" y="56" width="25" height="14"/><rect x="120" y="42" width="25" height="14"/><rect x="120" y="28" width="25" height="14"/><rect x="120" y="14" width="25" height="14"/><rect x="149" y="70" width="25" height="14"/><rect x="149" y="56" width="25" height="14"/><rect x="149" y="42" width="25" height="14"/><rect x="149" y="28" width="25" height="14"/><rect x="178" y="70" width="25" height="14"/><rect x="178" y="56" width="25" height="14"/><rect x="178" y="42" width="25" height="14"/><rect x="207" y="70" width="25" height="14"/><rect x="207" y="56" width="25" height="14"/><rect x="236" y="70" width="25" height="14"/></g>
+<g font-family="Fira Code, DejaVu Sans Mono, monospace" font-size="11" text-anchor="middle" fill="#1f2328"><text x="16.5" y="80.5">4</text><text x="45.5" y="80.5">4</text><text x="45.5" y="66.5">3</text><text x="74.5" y="80.5">4</text><text x="74.5" y="66.5">3</text><text x="74.5" y="52.5">2</text><text x="103.5" y="80.5">4</text><text x="103.5" y="66.5">3</text><text x="103.5" y="52.5">2</text><text x="103.5" y="38.5">1</text><text x="132.5" y="80.5">4</text><text x="132.5" y="66.5">3</text><text x="132.5" y="52.5">2</text><text x="132.5" y="38.5">1</text><text x="132.5" y="24.5">0</text><text x="161.5" y="80.5">4</text><text x="161.5" y="66.5">3</text><text x="161.5" y="52.5">2</text><text x="161.5" y="38.5">1</text><text x="190.5" y="80.5">4</text><text x="190.5" y="66.5">3</text><text x="190.5" y="52.5">2</text><text x="219.5" y="80.5">4</text><text x="219.5" y="66.5">3</text><text x="248.5" y="80.5">4</text></g>
+<g font-family="Lato, Arial, sans-serif" font-size="10" text-anchor="middle" fill="#1f2328"><text x="16.5" y="97">appel</text><text x="45.5" y="97">appel</text><text x="74.5" y="97">appel</text><text x="103.5" y="97">appel</text><text x="132.5" y="97">base</text><text x="161.5" y="97">→ 1</text><text x="190.5" y="97">→ 1</text><text x="219.5" y="97">→ 2</text><text x="248.5" y="97">→ 6</text><text x="277.5" y="97">→ 24</text></g>
+<g stroke="#1f2328" stroke-width="1.2" fill="none"><path d="M6 106 H140"/><path d="M135 102 L141 106 L135 110"/><path d="M152 106 H290"/><path d="M285 102 L291 106 L285 110"/></g>
+<g font-family="Lato, Arial, sans-serif" font-size="11" text-anchor="middle" fill="#1f2328"><text x="73" y="120">la pile monte</text><text x="221" y="120">puis redescend</text></g>
+</svg>
+<p><strong>Pourquoi elle s'arrête</strong> : à chaque appel, <code>n</code> diminue de 1. Un entier positif ou nul finit donc par valoir 0, le cas de base : c'est la <strong>terminaison</strong>. La règle : chaque appel doit se rapprocher du cas de base, sinon la fonction ne s'arrête pas. Avec <code>fact(-1)</code>, <code>n</code> ne vaut jamais 0 : la pile monte sans fin, et Python s'arrête vers 1&#xa0;000 appels en attente.</p>
+<pre data-suite data-erreur><code class="language-python">print(fact(-1))
+</code></pre>
+<pre class="sortie"><code>RecursionError: maximum recursion depth exceeded
+</code></pre>
 </section>
 
 <section class="exemple">
@@ -68,7 +81,6 @@ compte_rebours(2)
 
 <section class="exemple">
 <h2>Récursif ou boucle</h2>
-<p>Le même calcul s'écrit aussi avec une boucle :</p>
 <pre data-suite><code class="language-python">def fact_boucle(n):
     r = 1
     for i in range(1, n + 1):
@@ -79,13 +91,8 @@ compte_rebours(2)
 
 <section class="exemple">
 <h2>Sur un arbre : deux appels</h2>
-<pre data-suite><code class="language-python">class Noeud:
-    def __init__(self, valeur, g=None, d=None):
-        self.valeur = valeur
-        self.gauche = g    # sous-arbre gauche
-        self.droit = d     # sous-arbre droit
-
-def taille(a):
+<p>Un nœud est un objet <code>Noeud</code>, comme dans la fiche des arbres.</p>
+<pre data-suite><code class="language-python">def taille(a):
     if a is None:          # cas de base
         return 0
     g = taille(a.gauche)   # appel à gauche
@@ -96,31 +103,17 @@ def taille(a):
 <ul>
 <li><code>taille</code> sur le nœud 5 renvoie 1&#xa0;+&#xa0;1&#xa0;+&#xa0;1&#xa0;=&#xa0;3.
 <ul>
-<li>Sur les nœuds 3 et 8 : 1&#xa0;+&#xa0;0&#xa0;+&#xa0;0&#xa0;=&#xa0;1, car leurs appels sur <code>None</code> renvoient 0.</li>
+<li>Les nœuds 3 et 8 renvoient 1&#xa0;+&#xa0;0&#xa0;+&#xa0;0&#xa0;=&#xa0;1.</li>
 </ul></li>
 </ul>
-<p>Il y a 7 appels : 3 sur des nœuds, 4 sur l'arbre vide.</p>
-</section>
-
-<section class="erreurs">
-<h2>Erreurs fréquentes</h2>
-<ul>
-<li>Oublier le cas de base, ou s'en éloigner (<code>fact(n&#xa0;+&#xa0;1)</code>) : vers 1&#xa0;000 appels en attente, Python s'arrête.</li>
-<li>Oublier le <code>return</code> devant l'appel récursif : la fonction renvoie <code>None</code>.</li>
-<li>Sortir du domaine : <code>fact(-1)</code> n'atteint jamais <code>n&#xa0;==&#xa0;0</code>.</li>
-</ul>
-<pre data-suite data-erreur><code class="language-python">print(fact(-1))
-</code></pre>
-<pre class="sortie"><code>RecursionError: maximum recursion depth exceeded
-</code></pre>
+<p>Il y a 7 appels : 3 sur des nœuds, 4 sur l'arbre vide. Pour <em>n</em> nœuds, il y en a 2<em>n</em>&#xa0;+&#xa0;1.</p>
 </section>
 
 <section class="retenir">
 <h2>À retenir</h2>
 <ul>
-<li>On écrit le cas de base en premier, et <code>return</code> devant l'appel récursif.</li>
-<li>Chaque appel rapproche du cas de base : c'est ce qui assure la <strong>terminaison</strong>.</li>
-<li>Sur un arbre, la fonction suit le patron de la fiche <a href="https://babash.github.io/fiches-nsi/fiches/arbres/">« Les arbres binaires »</a>.</li>
+<li>On écrit d'abord le cas de base, puis <code>return</code> devant l'appel.</li>
+<li>Sur un arbre, on suit le patron de la fiche des arbres.</li>
 </ul>
 </section>
 
@@ -137,7 +130,6 @@ def taille(a):
 <li>Quel est le cas de base de <code>mystere</code> ?</li>
 <li>Avec <code>print(n)</code> après l'appel, qu'affiche <code>compte_rebours(2)</code> ?</li>
 </ol>
-<p><strong>Pour aller au bout</strong> (babash.github.io/Babash-NSI-SNT) : le <a href="https://babash.github.io/quizz-nsi/revision.html?cours=recursivite">cours-quiz</a> et le <a href="https://babash.github.io/Babash-NSI-SNT/nsi-terminale/fichiers/td-bac-recursivite/">TD type bac</a> « Récursivité ».</p>
 <details class="reponse"><summary>Réponses</summary>
 <div class="a-l-envers"><ol>
 <li>4 : les appels portent sur 2026, 202, 20 et 2.</li>

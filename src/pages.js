@@ -16,7 +16,7 @@ const SITE_RESSOURCES = 'https://babash.github.io/Babash-NSI-SNT/';
 const ICONE_PDF = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icone" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>';
 const ICONE_GITHUB = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" class="icone" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
 
-const MENTION = '« Fiches de révision NSI » · Babash - NSI Tani Malandi · licence CC BY-SA 4.0';
+const MENTION = '« Fiches de révision NSI » · Babash - NSI Tani Malandi · licence CC BY-SA 4.0 · conçu avec l\'aide de l\'IA · Code source : github.com/babash/fiches-nsi';
 
 function attr(texte) {
   return String(texte).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -45,7 +45,7 @@ ${fiche.content}
 
 function pied(prefixe) {
   return `<footer class="pied">
-    <p>« Fiches de révision NSI » par Babash - NSI Tani Malandi, sous licence <a href="${LICENCE}" rel="license">CC BY-SA 4.0</a> · <a href="${DEPOT}" class="lien-icone">${ICONE_GITHUB}<span>Code source sur GitHub</span></a></p>
+    <p>« Fiches de révision NSI » par Babash - NSI Tani Malandi, sous licence <a href="${LICENCE}" rel="license">CC BY-SA 4.0</a>, conçu avec l'aide de l'IA · <a href="${DEPOT}" class="lien-icone">${ICONE_GITHUB}<span>Code source sur GitHub</span></a></p>
     <p>Toutes les ressources de NSI et de SNT : <a href="${SITE_RESSOURCES}">Ressources NSI et SNT</a>.</p>
   </footer>`;
 }
@@ -82,12 +82,6 @@ function pageFiche(fiche, voisines, prefixe) {
     ${suivante ? `<a href="${lien(suivante)}" rel="next" class="suivante"><span class="sens">Fiche suivante →</span>${suivante.titre}</a>` : '<span></span>'}
   </nav>
   ${pied(prefixe)}
-  <script>
-    // À l'impression depuis le navigateur, la réponse de l'exercice éclair est dépliée.
-    window.addEventListener('beforeprint', function () {
-      document.querySelectorAll('details.reponse').forEach(function (d) { d.open = true; });
-    });
-  </script>
 </body>
 </html>
 `;

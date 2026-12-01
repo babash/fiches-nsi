@@ -73,6 +73,19 @@ function espacesInsecables(texte) {
 }
 
 /** Une valeur du front matter, toujours sous forme de liste. */
+/**
+ * Les fiches sont d'abord lues sur papier (règle de l'enseignant, 1/12/2026) :
+ * aucun déroulant. La réponse repliée écrite dans une fiche
+ * (<details class="reponse"><summary>Réponse</summary>…</details>) devient un
+ * bloc toujours visible, écrit à l'envers, à l'écran comme sur papier.
+ */
+function deplier(html) {
+  return html
+    .replace(/<details class="reponse">\s*<summary>([\s\S]*?)<\/summary>/g,
+      '<div class="reponse"><p class="reponse-titre">$1 <span>(à l\'envers)</span></p>')
+    .replace(/<\/details>/g, '</div>');
+}
+
 function liste(valeur) {
   if (valeur === undefined || valeur === null || valeur === '') return [];
   return Array.isArray(valeur) ? valeur.map(String) : [String(valeur)];
@@ -134,7 +147,7 @@ class FichesManager {
       remplie: a.remplie === true,
       motsCles: liste(a.mots_cles),
       footer: a.footer || '',
-      content: colorer(html),
+      content: colorer(deplier(html)),
     });
 
     console.log(`[OK] Fiche chargée : ${slug}`);

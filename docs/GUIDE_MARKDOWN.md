@@ -16,15 +16,15 @@ Toutes les fiches suivent le même gabarit : une page A4, deux colonnes, les mê
 
 ## Les encadrés, dans cet ordre
 
-Chaque encadré est un `<section>` avec un titre `<h2>`. Les quatre encadrés obligatoires ont une classe ; leur titre écrit et leur style de trait les distinguent aussi en noir et blanc.
+Chaque encadré est un `<section>` avec un titre `<h2>`. Les encadrés obligatoires (essentiel, à retenir, exercice) ont une classe, comme l'encadré facultatif des erreurs ; leur titre écrit et leur style de trait les distinguent aussi en noir et blanc.
 
 1. `<section class="essentiel">` **L'essentiel** : la définition courte et le vocabulaire du programme.
 2. `<section>` les opérations ou la syntaxe (un tableau court), si utile.
 3. `<section class="exemple">` **Exemple** : un code, puis son affichage (voir plus bas).
 4. `<section class="trace">` **Trace**, quand elle aide : un tableau tour par tour.
-5. `<section class="erreurs">` **Erreurs fréquentes** : les vrais messages de Python, les conceptions erronées connues des élèves.
+5. `<section class="erreurs">` **Erreurs fréquentes**, facultatif (règle de l'enseignant du 1/12/2026) : seulement une erreur de Python vraiment très fréquente pour la notion (par exemple `IndexError` sur les tableaux), avec son message exact. Sinon, la place sert à détailler le cœur de la fiche ; une erreur qui sert le cours (comme `RecursionError` pour le cas de base) s'écrit là où elle arrive dans le cours.
 6. `<section class="retenir">` **À retenir** : 4 à 6 phrases courtes.
-7. `<section class="eclair">` **Exercice éclair** : une question, et sa réponse repliée :
+7. `<section class="eclair">` **Exercice éclair** : une question, et sa réponse, écrite à l'envers :
 
 ```html
 <details class="reponse"><summary>Réponse</summary>
@@ -34,7 +34,7 @@ Chaque encadré est un `<section>` avec un titre `<h2>`. Les quatre encadrés ob
 
 À l'écran, la réponse s'ouvre d'un clic ; sur papier, elle est imprimée à l'envers.
 
-Variante en usage dans les fiches des arbres binaires, des ABR et de la récursivité (30/11/2026) : le même `<section class="eclair">` s'intitule **Je m'entraîne** et pose quatre questions numérotées (`<ol>`) ; la réponse repliée s'intitule « Réponses » et les reprend dans le même ordre (`<div class="a-l-envers"><ol>…</ol></div>`).
+Variante en usage dans les fiches des arbres binaires, des ABR et de la récursivité (30/11/2026) : le même `<section class="eclair">` s'intitule **Je m'entraîne** et pose quatre questions numérotées (`<ol>`) ; la réponse s'intitule « Réponses » et les reprend dans le même ordre (`<div class="a-l-envers"><ol>…</ol></div>`).
 
 ## Le code et son affichage
 

@@ -11,7 +11,7 @@ mots_cles: [ABR, arbre binaire de recherche, clé, recherche, insertion, minimum
 
 <section class="essentiel">
 <h2>L'essentiel</h2>
-<p>Un <strong>arbre binaire de recherche</strong> (ABR) est un arbre binaire (fiche <a href="https://babash.github.io/fiches-nsi/fiches/arbres/">« Les arbres binaires »</a>) où, pour <strong>chaque</strong> nœud :</p>
+<p>Un <strong>arbre binaire de recherche</strong> (ABR) est un arbre binaire (voir la fiche « Les arbres binaires ») où, pour <strong>chaque</strong> nœud :</p>
 <ul>
 <li>toutes les clés du sous-arbre <strong>gauche</strong> sont <strong>plus petites</strong> que la sienne ;</li>
 <li>toutes les clés du sous-arbre <strong>droit</strong> sont <strong>plus grandes</strong>.</li>
@@ -23,9 +23,15 @@ mots_cles: [ABR, arbre binaire de recherche, clé, recherche, insertion, minimum
 <g font-family="Lato, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#1f2328"><text x="130" y="18">12</text><text x="85" y="46">5</text><text x="185" y="46">18</text><text x="60" y="74">2</text><text x="110" y="74">9</text><text x="160" y="74">15</text></g>
 <g font-family="Lato, Arial, sans-serif" font-size="11.5" fill="#1f2328"><text x="2" y="14">chercher 9 :</text><text x="2" y="27">9 &lt; 12, à gauche</text><text x="2" y="53">9 &gt; 5,</text><text x="2" y="66">à droite</text></g>
 </svg>
-<p>Conséquences : le <strong>parcours infixe</strong> donne les clés <strong>triées</strong> (2&#xa0;5&#xa0;9&#xa0;12&#xa0;15&#xa0;18) ; pour <strong>chercher</strong> ou <strong>insérer</strong>, on descend d'un seul côté à chaque nœud, sur <strong>un seul chemin</strong>.</p>
+<p>Conséquences : le <strong>parcours infixe</strong> donne les clés <strong>triées</strong> ; chercher et insérer suivent <strong>un seul chemin</strong>.</p>
 <p>C'est la recherche dichotomique, rangée dans un arbre.</p>
-<p>La clé d'un nœud est rangée dans son attribut <code>valeur</code>. Ici, les clés sont toutes différentes ; un sujet peut ranger les clés égales à droite.</p>
+<p>La clé d'un nœud est son attribut <code>valeur</code>. Les clés sont ici toutes différentes ; un sujet peut mettre les égales à droite.</p>
+</section>
+
+<section>
+<h2>Est-ce un ABR ?</h2>
+<p>On vérifie, pour <strong>chaque</strong> nœud, <strong>toutes</strong> les clés de ses deux sous-arbres : ses seuls enfants ne suffisent pas.</p>
+<p>Plus vite : un arbre binaire est un ABR si et seulement si son parcours infixe est <strong>strictement croissant</strong>. Si 9 devient 13, l'infixe 2 5 13 12 15 18 ne l'est pas : ce n'est plus un ABR.</p>
 </section>
 
 <section class="exemple">
@@ -45,7 +51,7 @@ def rechercher(a, v):
         return rechercher(a.gauche, v)
     return rechercher(a.droit, v)
 </code></pre>
-<p>Chercher 10 : on visite 12, puis 5, puis 9, puis on arrive à l'arbre vide : <code>False</code> après 3 nœuds visités.</p>
+<p>Chercher 10 : on visite 12, 5 et 9, puis on arrive à l'arbre vide : <code>False</code> après 3 nœuds visités. Une recherche qui explore les deux sous-arbres marche aussi, mais perd l'intérêt de l'ordre : au bac, on demande souvent de l'« améliorer ».</p>
 </section>
 
 <section class="exemple">
@@ -66,8 +72,21 @@ print(rechercher(abr, 9), rechercher(abr, 10))
 </code></pre>
 <pre class="sortie"><code>True False
 </code></pre>
-<p>La nouvelle clé devient toujours une <strong>feuille</strong>, là où la recherche s'arrête. Insérer 7 : 7 &lt; 12, 7 &gt; 5, 7 &lt; 9 ; 7 devient l'enfant gauche de 9.</p>
-<p>Au bac, lis la classe de l'énoncé : l'ordre des paramètres peut changer (<code>Noeud(g, v, d)</code>), et l'insertion peut renvoyer un nouveau nœud au lieu de modifier l'arbre.</p>
+</section>
+
+<section class="trace">
+<h2>Insérer 7, pas à pas</h2>
+<p><code>inserer</code> descend comme la recherche, puis crée <code>Noeud(7)</code> à la place vide, à gauche de 9 : une nouvelle <strong>feuille</strong>.</p>
+<svg class="schema" viewBox="0 0 250 92" width="250" height="92" role="img" aria-label="L'ABR après l'insertion de 7 : la recherche descend de 12 à 5, puis à 9, en trait épais ; à gauche de 9, la place était vide : 7 y devient une nouvelle feuille, dessinée en double cercle.">
+<g stroke="#306998" stroke-width="1.6"><line x1="110" y1="14" x2="165" y2="40"/><line x1="165" y1="40" x2="140" y2="66"/><line x1="65" y1="40" x2="40" y2="66"/></g>
+<g stroke="#1f2328" stroke-width="3.4"><line x1="110" y1="14" x2="65" y2="40"/><line x1="65" y1="40" x2="90" y2="66"/><line x1="90" y1="66" x2="70" y2="80" stroke-dasharray="4 2.5"/></g>
+<g fill="#fff" stroke="#306998" stroke-width="1.6"><circle cx="110" cy="14" r="11"/><circle cx="65" cy="40" r="11"/><circle cx="165" cy="40" r="11"/><circle cx="40" cy="66" r="11"/><circle cx="90" cy="66" r="11"/><circle cx="140" cy="66" r="11"/></g>
+<circle cx="62" cy="82" r="11" fill="#fff" stroke="#1f2328" stroke-width="1.4"/><circle cx="62" cy="82" r="8" fill="none" stroke="#1f2328" stroke-width="1"/>
+<g font-family="Lato, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#1f2328"><text x="110" y="18">12</text><text x="65" y="44">5</text><text x="165" y="44">18</text><text x="40" y="70">2</text><text x="90" y="70">9</text><text x="140" y="70">15</text><text x="62" y="86">7</text></g>
+<g font-family="Lato, Arial, sans-serif" font-size="11.5" fill="#1f2328"><text x="182" y="74">7 &lt; 12, 7 &gt; 5,</text><text x="182" y="87">7 &lt; 9 : ici</text></g>
+</svg>
+<p>En remontant, chaque appel range le sous-arbre reçu (<code>a.gauche = …</code>) et renvoie <code>a</code>. Le premier appel renvoie la racine : on écrit donc <code>abr&#xa0;=&#xa0;inserer(abr,&#xa0;v)</code>. Sans <code>abr&#xa0;=</code>, un arbre vide resterait vide.</p>
+<p>Au bac, lis la classe de l'énoncé : l'ordre des paramètres peut changer (<code>Noeud(g, v, d)</code>), et l'insertion peut renvoyer un nouveau nœud.</p>
 </section>
 
 <section class="exemple">
@@ -91,39 +110,27 @@ print(rechercher(abr, 9), rechercher(abr, 10))
 <p>Rechercher ou insérer visite au plus <em>h</em> + 1 nœuds (<em>h</em> : la hauteur). L'ordre d'insertion change l'arbre :</p>
 <ul>
 <li><strong>équilibré</strong> : <em>h</em> ≈ log<sub>2</sub>(<em>n</em>) ; avec 1 000 000 de clés, on visite environ 20 nœuds ;</li>
-<li><strong>filiforme</strong> (clés insérées triées) : <em>h</em> = <em>n</em> − 1 ; on visite autant de nœuds qu'un parcours séquentiel.</li>
-</ul>
-</section>
-
-<section class="erreurs">
-<h2>Erreurs fréquentes</h2>
-<ul>
-<li>Vérifier la propriété avec les seuls enfants directs : si 9 devenait 13, on aurait 13 &gt; 5, mais 13 serait dans le sous-arbre gauche de 12 : ce n'est plus un ABR.</li>
-<li>Explorer les deux sous-arbres dans un ABR : c'est juste, mais on perd l'intérêt de l'ordre. Au bac, on demande souvent d'« améliorer » une telle fonction.</li>
-<li>Écrire <code>inserer(abr, v)</code> au lieu de <code>abr = inserer(abr, v)</code> : l'arbre vide reste vide.</li>
+<li><strong>filiforme</strong> (clés insérées triées) : <em>h</em> = <em>n</em> − 1, comme une liste.</li>
 </ul>
 </section>
 
 <section class="retenir">
 <h2>À retenir</h2>
 <ul>
-<li>Pour <strong>tous</strong> les nœuds, les clés plus petites sont à gauche, les plus grandes à droite.</li>
 <li>Recherche et insertion sont récursives : cas de base l'arbre vide, puis <strong>un seul</strong> appel, à gauche ou à droite.</li>
 <li>On visite au plus hauteur + 1 nœuds : le coût est logarithmique si l'arbre est équilibré.</li>
-<li>Le parcours infixe donne les clés triées.</li>
 </ul>
 </section>
 
 <section class="eclair">
 <h2>Je m'entraîne</h2>
-<p>On insère 10, 4, 15, 2, 7, dans cet ordre, dans un ABR vide. Dessine-le au brouillon.</p>
+<p>On insère 10, 4, 15, 2 puis 7 dans un ABR vide. Dessine-le.</p>
 <ol>
 <li>Quelle est sa hauteur ?</li>
 <li>Donne son parcours infixe.</li>
 <li>Où va ensuite 8 ?</li>
 <li>Combien de nœuds visite la recherche de 6 ?</li>
 </ol>
-<p><strong>Pour aller au bout</strong> (babash.github.io/Babash-NSI-SNT) : le <a href="https://babash.github.io/quizz-nsi/revision.html?cours=abr">cours-quiz</a>, le <a href="https://babash.github.io/Babash-NSI-SNT/nsi-terminale/fichiers/arbres-binaires-exercices-terminale/abr/">TD</a> et le <a href="https://babash.github.io/Babash-NSI-SNT/nsi-terminale/fichiers/td-bac-abr/">TD type bac</a> « ABR ».</p>
 <details class="reponse"><summary>Réponses</summary>
 <div class="a-l-envers"><p>Le dessin : 10 en haut ; 4 à gauche, avec 2 et 7 ; 15 à droite.</p><ol>
 <li>2.</li>
