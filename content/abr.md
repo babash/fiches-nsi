@@ -85,7 +85,7 @@ print(rechercher(abr, 9), rechercher(abr, 10))
 <g font-family="Lato, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#1f2328"><text x="110" y="18">12</text><text x="65" y="44">5</text><text x="165" y="44">18</text><text x="40" y="70">2</text><text x="90" y="70">9</text><text x="140" y="70">15</text><text x="62" y="86">7</text></g>
 <g font-family="Lato, Arial, sans-serif" font-size="11.5" fill="#1f2328"><text x="182" y="74">7 &lt; 12, 7 &gt; 5,</text><text x="182" y="87">7 &lt; 9 : ici</text></g>
 </svg>
-<p>En remontant, chaque appel range le sous-arbre reçu (<code>a.gauche = …</code>) et renvoie <code>a</code>. Le premier appel renvoie la racine : on écrit donc <code>abr = inserer(abr, v)</code>. Sans <code>abr =</code>, un arbre vide resterait vide.</p>
+<p>En remontant, chaque appel range le sous-arbre reçu (<code>a.gauche = …</code>) et renvoie <code>a</code>. Le premier appel renvoie la racine : on écrit donc <code>abr&#xa0;=&#xa0;inserer(abr,&#xa0;v)</code>. Sans <code>abr&#xa0;=</code>, un arbre vide resterait vide.</p>
 <p>Au bac, lis la classe de l'énoncé : l'ordre des paramètres peut changer (<code>Noeud(g, v, d)</code>), et l'insertion peut renvoyer un nouveau nœud.</p>
 </section>
 
