@@ -243,13 +243,11 @@ h1 {
 .fiche-corps figure { margin: 0.3em 0; }
 .fiche-corps figcaption { font-size: 0.85em; color: var(--encre-2); text-align: center; }
 
-/* La réponse de l'exercice éclair : repliée à l'écran, écrite à l'envers sur papier. */
-.fiche-corps details.reponse { margin-top: 0.35em; }
-.fiche-corps details.reponse > summary {
-  cursor: pointer;
-  font-weight: 700;
-  color: var(--violet);
-}
+/* Les réponses : toujours visibles, écrites à l'envers, à l'écran comme sur papier (aucun déroulant). */
+.fiche-corps .reponse { margin-top: 0.35em; }
+.fiche-corps .reponse-titre { margin: 0.25em 0 0.15em; font-weight: 700; color: var(--violet); }
+.fiche-corps .reponse-titre span { font-weight: 400; color: var(--encre-2); }
+.fiche-corps .reponse .a-l-envers { transform: rotate(180deg); }
 
 /* ---------- La page web d'une fiche ---------- */
 
@@ -413,11 +411,6 @@ body.pdf {
   white-space: nowrap;
 }
 
-/* Sur papier, la réponse de l'exercice éclair est dépliée et écrite à l'envers. */
-.pdf details.reponse > summary { list-style: none; display: inline; color: var(--violet); }
-.pdf details.reponse > summary::-webkit-details-marker { display: none; }
-.pdf details.reponse > summary::after { content: " (à l'envers)"; font-weight: 400; color: var(--encre-2); }
-.pdf details.reponse .a-l-envers { transform: rotate(180deg); }
 
 /* ---------- Impression d'une page web depuis le navigateur ---------- */
 
