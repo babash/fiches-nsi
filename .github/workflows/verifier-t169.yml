@@ -33,7 +33,7 @@ jobs:
         for f in $(ls dist/fiches/*.pdf | xargs -n1 basename | sed 's/.pdf$//'); do
           echo "PAGES $f $(pdfinfo dist/fiches/$f.pdf | grep Pages | awk '{print $2}')"
         done
-        for f in arbres; do
+        for f in arbres abr recursivite variable; do
           pdftoppm -r 90 -png dist/fiches/$f.pdf /tmp/$f
           base64 -w 3000 /tmp/$f-1.png | sed "s/^/IMG-$f /"
         done
@@ -53,6 +53,6 @@ jobs:
             u = sorted(x.decode() for x in u)
             loc = [x for x in u if 'localhost' in x]
             print('LIENS', f, len(u), 'localhost', len(loc))
-            for x in (u if f == 'arbres' else loc):
+            for x in (u if f in ('arbres', 'abr', 'recursivite') else loc):
                 print('  ', x)
         PY
