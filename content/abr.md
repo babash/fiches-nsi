@@ -11,7 +11,7 @@ mots_cles: [ABR, arbre binaire de recherche, clé, recherche, insertion, minimum
 
 <section class="essentiel">
 <h2>L'essentiel</h2>
-<p>Un <strong>arbre binaire de recherche</strong> (ABR) est un arbre binaire (fiche <a href="https://babash.github.io/fiches-nsi/fiches/arbres/">« Les arbres binaires »</a>) où, pour <strong>chaque</strong> nœud :</p>
+<p>Un <strong>arbre binaire de recherche</strong> (ABR) est un arbre binaire (voir la fiche « Les arbres binaires ») où, pour <strong>chaque</strong> nœud :</p>
 <ul>
 <li>toutes les clés du sous-arbre <strong>gauche</strong> sont <strong>plus petites</strong> que la sienne ;</li>
 <li>toutes les clés du sous-arbre <strong>droit</strong> sont <strong>plus grandes</strong>.</li>
@@ -95,10 +95,15 @@ print(rechercher(abr, 9), rechercher(abr, 10))
 </ul>
 </section>
 
+<section>
+<h2>Est-ce un ABR ?</h2>
+<p>On vérifie, pour <strong>chaque</strong> nœud, <strong>toutes</strong> les clés de ses deux sous-arbres : ses seuls enfants ne suffisent pas.</p>
+<p>Plus vite : un arbre binaire est un ABR si et seulement si son parcours infixe est <strong>strictement croissant</strong>. Si 9 devient 13, l'infixe 2 5 13 12 15 18 ne l'est pas : ce n'est plus un ABR.</p>
+</section>
+
 <section class="erreurs">
 <h2>Erreurs fréquentes</h2>
 <ul>
-<li>Vérifier la propriété avec les seuls enfants directs : si 9 devenait 13, on aurait 13 &gt; 5, mais 13 serait dans le sous-arbre gauche de 12 : ce n'est plus un ABR.</li>
 <li>Explorer les deux sous-arbres dans un ABR : c'est juste, mais on perd l'intérêt de l'ordre. Au bac, on demande souvent d'« améliorer » une telle fonction.</li>
 <li>Écrire <code>inserer(abr, v)</code> au lieu de <code>abr = inserer(abr, v)</code> : l'arbre vide reste vide.</li>
 </ul>
@@ -107,23 +112,21 @@ print(rechercher(abr, 9), rechercher(abr, 10))
 <section class="retenir">
 <h2>À retenir</h2>
 <ul>
-<li>Pour <strong>tous</strong> les nœuds, les clés plus petites sont à gauche, les plus grandes à droite.</li>
 <li>Recherche et insertion sont récursives : cas de base l'arbre vide, puis <strong>un seul</strong> appel, à gauche ou à droite.</li>
-<li>On visite au plus hauteur + 1 nœuds : le coût est logarithmique si l'arbre est équilibré.</li>
 <li>Le parcours infixe donne les clés triées.</li>
+<li>On visite au plus hauteur + 1 nœuds : le coût est logarithmique si l'arbre est équilibré.</li>
 </ul>
 </section>
 
 <section class="eclair">
 <h2>Je m'entraîne</h2>
-<p>On insère 10, 4, 15, 2, 7, dans cet ordre, dans un ABR vide. Dessine-le au brouillon.</p>
+<p>On insère 10, 4, 15, 2 puis 7 dans un ABR vide. Dessine-le.</p>
 <ol>
 <li>Quelle est sa hauteur ?</li>
 <li>Donne son parcours infixe.</li>
 <li>Où va ensuite 8 ?</li>
 <li>Combien de nœuds visite la recherche de 6 ?</li>
 </ol>
-<p><strong>Pour aller au bout</strong> (babash.github.io/Babash-NSI-SNT) : le <a href="https://babash.github.io/quizz-nsi/revision.html?cours=abr">cours-quiz</a>, le <a href="https://babash.github.io/Babash-NSI-SNT/nsi-terminale/fichiers/arbres-binaires-exercices-terminale/abr/">TD</a> et le <a href="https://babash.github.io/Babash-NSI-SNT/nsi-terminale/fichiers/td-bac-abr/">TD type bac</a> « ABR ».</p>
 <details class="reponse"><summary>Réponses</summary>
 <div class="a-l-envers"><p>Le dessin : 10 en haut ; 4 à gauche, avec 2 et 7 ; 15 à droite.</p><ol>
 <li>2.</li>
