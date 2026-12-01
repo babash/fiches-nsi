@@ -32,7 +32,7 @@ Chaque encadré est un `<section>` avec un titre `<h2>`. Les encadrés obligatoi
 </details>
 ```
 
-À l'écran, la réponse s'ouvre d'un clic ; sur papier, elle est imprimée à l'envers.
+La fiche s'écrit toujours ainsi, mais la génération (`src/fiches.js`) en fait un bloc toujours visible, titré « Réponse (à l'envers) » et écrit à l'envers en bas de la fiche, à l'écran comme sur papier : rien à déplier (règle de l'enseignant du 1/12/2026 : la fiche se lit sur papier).
 
 Variante en usage dans les fiches des arbres binaires, des ABR et de la récursivité (30/11/2026) : le même `<section class="eclair">` s'intitule **Je m'entraîne** et pose quatre questions numérotées (`<ol>`) ; la réponse s'intitule « Réponses » et les reprend dans le même ordre (`<div class="a-l-envers"><ol>…</ol></div>`).
 
@@ -65,6 +65,6 @@ Variante en usage dans les fiches des arbres binaires, des ABR et de la récursi
 
 - Phrases courtes, vocabulaire du programme expliqué, termes anglais traduits (*string*, *stack*).
 - Consignes courtes, au tutoiement (« Donne le parcours préfixe de cet ABR. ») ou en question (« Qu'affiche ce programme ? ») ; langage inclusif (« élèves », « Admis·e »).
-- Liens : toujours l'adresse complète (`https://babash.github.io/fiches-nsi/fiches/abr/`), jamais un chemin relatif (`../abr/`). Les PDF sont fabriqués par un serveur local : un lien relatif y deviendrait `http://localhost:3001/…`, mort dans le PDF publié. Sur papier, l'adresse d'un lien ne s'imprime pas : l'écrire aussi en clair quand elle sert (« Pour aller au bout (babash.github.io/Babash-NSI-SNT) : … »).
+- Aucun lien dans le corps d'une fiche (règle de l'enseignant du 1/12/2026 : la fiche se lit sur papier) : un renvoi s'écrit en mots (« voir la fiche des ABR »). Un lien qui reviendrait s'écrirait en adresse complète (`https://babash.github.io/fiches-nsi/fiches/abr/`), jamais en chemin relatif (`../abr/`) : les PDF sont fabriqués par un serveur local, où un lien relatif deviendrait `http://localhost:3001/…`, mort dans le PDF publié.
 - Contextes de Mayotte quand ils viennent naturellement (communes, barge, pluie), sans cliché ; données fictives signalées.
 - Schémas : SVG écrits à la main, dans la fiche, avec `class="schema"`, `role="img"` et un `aria-label` qui les décrit. Aucune image d'origine inconnue.

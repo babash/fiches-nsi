@@ -7,8 +7,8 @@ Le générateur transforme des fichiers Markdown (`content/*.md`) en un site sta
 ## Ce que voit l'élève
 
 - **L'accueil** range les fiches par niveau (SNT et début de 1re, 1re, terminale), puis par thème du programme. Chaque fiche a son résumé et un bouton PDF. La recherche porte sur le titre, le résumé, le thème et les mots-clés, sans tenir compte des accents ; sans JavaScript, toutes les fiches restent affichées.
-- **Une fiche** en ligne : deux colonnes sur grand écran, une sur téléphone ; en haut, le retour à l'accueil et le PDF ; en bas, la fiche précédente et la suivante. La réponse de l'exercice éclair (ou celles de « Je m'entraîne ») s'ouvre d'un clic.
-- **Le PDF** : une page A4 par fiche, sans réduction de la police, la réponse de l'exercice imprimée à l'envers, l'auteur et la licence en bas à droite, à 10 mm du bord.
+- **Une fiche** en ligne : deux colonnes sur grand écran, une sur téléphone ; en haut, le retour à l'accueil et le PDF ; en bas, la fiche précédente et la suivante. La réponse de l'exercice éclair (ou celles de « Je m'entraîne ») est toujours visible, écrite à l'envers en bas de la fiche : rien à déplier (règle de l'enseignant du 1/12/2026 : la fiche se lit sur papier). La génération (`src/fiches.js`) transforme pour cela la réponse repliée écrite dans la fiche (`<details class="reponse">`).
+- **Le PDF** : une page A4 par fiche, sans réduction de la police, la réponse de l'exercice imprimée à l'envers ; en bas à droite, à 10 mm du bord, la mention : le nom des fiches, l'auteur, la licence, « conçu avec l'aide de l'IA » et l'adresse du code source.
 
 Aucune ressource n'est chargée d'un autre site : les polices sont dans `public/fonts/`, et le code est coloré pendant la génération (highlight.js, côté Node.js).
 
@@ -22,7 +22,7 @@ Aucune ressource n'est chargée d'un autre site : les polices sont dans `public/
 
 ## La fabrication des PDF
 
-- Les pages `/pdf/<fiche>` et `/pdf/toutes` (construites par `src/pages.js`) mettent chaque fiche dans une boîte A4 : 7 mm de marge en haut, 8 mm sur les côtés, 17 mm en bas (6, 7 et 15 mm pour une fiche « remplie »), où la mention de l'auteur et de la licence est écrite à 10 mm du bord (`position: fixed`, répétée sur chaque page). La règle `@page { margin: 0 }` de ces pages laisse la mise en page à la boîte.
+- Les pages `/pdf/<fiche>` et `/pdf/toutes` (construites par `src/pages.js`) mettent chaque fiche dans une boîte A4 : 7 mm de marge en haut, 8 mm sur les côtés, 17 mm en bas (6, 7 et 15 mm pour une fiche « remplie »), où la mention (auteur, licence, aide de l'IA, code source) est écrite à 10 mm du bord (`position: fixed`, répétée sur chaque page). La règle `@page { margin: 0 }` de ces pages laisse la mise en page à la boîte.
 - Fiche ordinaire : les encadrés remplissent la colonne de gauche, puis celle de droite (`column-fill: auto`). Fiche « remplie » (`remplie: true`) : un script mesure chaque encadré, puis coupe la suite des encadrés (sans changer leur ordre) là où les deux colonnes sont le plus équilibrées. Une fiche trop longue est réduite (jusqu'à 85 %) et signalée.
 - **Taux de remplissage** : la hauteur naturelle de chaque colonne divisée par la hauteur disponible ; la génération l'affiche pour chaque fiche (`[REMPLISSAGE]`). Visé : 98 à 100 %, les deux colonnes à 2 % près. Pour une fiche « remplie », si les deux colonnes le sont à 95 % au moins, les encadrés s'étirent pour finir exactement au bas de la page.
 - Avant de fabriquer les PDF, `scripts/generate-static.js` ouvre chaque page avec Puppeteer et affiche la hauteur occupée (sur 1031 px, ou 1043 px pour une fiche « remplie ») et le taux de remplissage. Une fiche réduite est signalée ; une fiche qui déborde encore, une ligne de code qui passerait à la ligne sur papier, une erreur JavaScript ou une ressource introuvable arrêtent la génération.
