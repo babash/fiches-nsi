@@ -82,12 +82,6 @@ function pageFiche(fiche, voisines, prefixe) {
     ${suivante ? `<a href="${lien(suivante)}" rel="next" class="suivante"><span class="sens">Fiche suivante →</span>${suivante.titre}</a>` : '<span></span>'}
   </nav>
   ${pied(prefixe)}
-  <script>
-    // À l'impression depuis le navigateur, la réponse de l'exercice éclair est dépliée.
-    window.addEventListener('beforeprint', function () {
-      document.querySelectorAll('details.reponse').forEach(function (d) { d.open = true; });
-    });
-  </script>
 </body>
 </html>
 `;

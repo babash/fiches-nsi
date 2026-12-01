@@ -15,7 +15,7 @@ mots_cles: [arbre, arbre binaire, nœud, racine, feuille, nœud interne, sous-ar
 <li>Un <strong>arbre binaire</strong> est <strong>vide</strong>, ou c'est un <strong>nœud</strong> : une valeur et deux sous-arbres, qui sont eux-mêmes des arbres binaires.</li>
 <li>La <strong>taille</strong> est le nombre de nœuds. La <strong>hauteur</strong> compte les arêtes du plus long chemin de la racine à une feuille.</li>
 <li>Un nœud seul a une hauteur <strong>0</strong> ; l'arbre vide, <strong>−1</strong>.</li>
-<li>Une fonction sur un arbre est <strong>récursive</strong>, avec deux appels.</li>
+<li>Taille, hauteur et parcours <strong>récursifs</strong> font deux appels.</li>
 <li>Dans un <strong>ABR</strong>, le parcours infixe donne les valeurs triées.</li>
 </ol>
 </section>
@@ -34,17 +34,17 @@ mots_cles: [arbre, arbre binaire, nœud, racine, feuille, nœud interne, sous-ar
 <text x="46" y="74" font-family="Lato, Arial, sans-serif" font-size="11.5" fill="#1f2328" text-anchor="middle" transform="rotate(-90 46 74)">hauteur 3</text>
 </svg>
 <ul>
-<li>D, G et F n'ont pas d'enfant : ce sont des <strong>feuilles</strong>. Les autres sont <strong>internes</strong>.</li>
+<li>Les <strong>feuilles</strong> D, G, F n'ont pas d'enfant ; A, B, C, E sont <strong>internes</strong>.</li>
 <li>B est l'<strong>enfant gauche</strong> de A ; A est le <strong>parent</strong> de B.</li>
 <li>La <strong>profondeur</strong> de E est 2 (deux arêtes depuis la racine).</li>
-<li>Une expression comme (3 + 4) × 2 est un arbre binaire.</li>
+<li>On représente (3 + 4) × 2 par un arbre binaire : × à la racine, + et 2 dessous. Un arbre généalogique est aussi un arbre.</li>
 <li><strong>Encadrement</strong> : <em>h</em> + 1 ≤ <em>n</em> ≤ 2<sup><em>h</em>+1</sup> − 1 (ici 4 ≤ 7 ≤ 15). Un arbre filiforme a <em>h</em> = <em>n</em> − 1 ; un arbre équilibré, <em>h</em> ≈ log<sub>2</sub>(<em>n</em>).</li>
 </ul>
 </section>
 
 <section class="exemple">
 <h2>Un arbre est récursif</h2>
-<p>L'arbre vide est <code>None</code>. Un nœud est un objet <code>Noeud</code> (ou <code>ArbreBinaire</code>). Une feuille s'écrit <code>Noeud(3)</code> ; l'arbre de racine 5 et de feuilles 3 et 8, <code>Noeud(5, Noeud(3), Noeud(8))</code>.</p>
+<p>L'arbre vide est <code>None</code> ; un nœud est un objet <code>Noeud</code> (ou <code>ArbreBinaire</code>). <code>Noeud(3)</code> est une feuille ; <code>Noeud(5, Noeud(3), Noeud(8))</code> a pour racine 5 et pour feuilles 3 et 8.</p>
 <pre><code class="language-python">class Noeud:
     def __init__(self, valeur, g=None, d=None):
         self.valeur = valeur
@@ -97,7 +97,7 @@ def hauteur(a):
     return g + [a.valeur] + d
 </code></pre>
 <p>Le préfixe met <code>[a.valeur]</code> devant <code>g</code>, le suffixe derrière <code>d</code>.</p>
-<p><strong>En largeur</strong> : on enfile la racine. Tant que la file n'est pas vide, on défile un nœud, on note sa valeur, on enfile ses enfants.</p>
+<p><strong>En largeur</strong> : on enfile la racine. Tant que la file n'est pas vide, on défile un nœud, on note sa valeur, on enfile ses enfants, le gauche d'abord.</p>
 </section>
 
 <section>
@@ -110,7 +110,7 @@ def hauteur(a):
 </svg>
 <ul>
 <li>Pour <strong>chaque</strong> nœud, les valeurs du sous-arbre gauche sont plus petites, celles du sous-arbre droit plus grandes.</li>
-<li>Pour chercher 9 (en trait épais), on descend d'un seul côté : on visite au plus <em>h</em> + 1 nœuds. Code : <a href="https://babash.github.io/fiches-nsi/fiches/abr/">fiche des ABR</a>.</li>
+<li>Pour chercher 9 (en trait épais), on descend d'un seul côté : on visite au plus <em>h</em> + 1 nœuds. Le code : voir la fiche des ABR.</li>
 </ul>
 </section>
 
@@ -126,7 +126,7 @@ def hauteur(a):
 <section class="retenir">
 <h2>À retenir</h2>
 <ul>
-<li>Le patron est toujours le même : cas de base, deux appels, on combine (<a href="https://babash.github.io/fiches-nsi/fiches/recursivite/">fiche « La récursivité »</a>). La somme renvoie <code>0</code> pour l'arbre vide, sinon <code>a.valeur + g + d</code>.</li>
+<li>Taille, hauteur, somme et parcours en profondeur suivent le même patron : cas de base, deux appels, on combine (voir la fiche « La récursivité »). La somme renvoie <code>0</code> pour l'arbre vide, sinon <code>a.valeur + g + d</code>.</li>
 <li>Au bac, on lit aussi « fils », « SAG », « SAD », « étiquette ». Une méthode teste <code>self.sag&#xa0;!=&#xa0;None</code> avant <code>self.sag.niveau()</code> ; une interface donne <code>est_vide(arbre)</code>.</li>
 </ul>
 </section>
@@ -139,13 +139,12 @@ def hauteur(a):
 <li>Où va 7 si on l'insère dans cet ABR ?</li>
 <li>Si 9 devient 13, est-ce encore un ABR ?</li>
 </ol>
-<p><strong>Pour aller au bout</strong> (babash.github.io/Babash-NSI-SNT) : le <a href="https://babash.github.io/quizz-nsi/revision.html?cours=arbres-binaires">cours-quiz</a>, le <a href="https://babash.github.io/Babash-NSI-SNT/nsi-terminale/fichiers/arbres-binaires-exercices-terminale/arbre/">TD</a> et le <a href="https://babash.github.io/Babash-NSI-SNT/nsi-terminale/fichiers/td-bac-arbres/">TD type bac</a> « Arbres binaires ».</p>
 <details class="reponse"><summary>Réponses</summary>
 <div class="a-l-envers"><ol>
 <li>2 : feuilles 0 ; 5 et 18 : 1 ; racine 1 + max(1, 1) = 2.</li>
 <li>12 5 2 9 18 15.</li>
 <li>7 &lt; 12, à gauche ; 7 &gt; 5, à droite ; 7 &lt; 9 : enfant gauche de 9.</li>
-<li>Non : 13 &gt; 12 serait à gauche de 12.</li>
+<li>Non : 13 est plus grand que 12, mais il serait dans le sous-arbre gauche de 12.</li>
 </ol></div>
 </details>
 </section>
