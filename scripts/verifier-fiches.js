@@ -1,7 +1,9 @@
 /**
  * Vérifie que chaque fiche de `content/` suit le gabarit commun :
  * - en-tête : title, niveau (SNT, 1re ou Tle), theme, ordre, resume ;
- * - encadrés obligatoires, dans l'ordre : essentiel, erreurs, retenir, eclair ;
+ * - encadrés obligatoires, dans l'ordre : essentiel, retenir, eclair ; l'encadré « erreurs »
+ *   est facultatif (règle de l'enseignant du 1/12/2026), mais s'il existe, il est entre
+ *   « essentiel » et « retenir » ;
  * - une réponse repliée dans l'exercice éclair ;
  * - aucune ressource chargée d'un autre site (src="http…", url(http…), <script>).
  *
@@ -13,7 +15,7 @@ const fm = require('front-matter');
 
 const dossier = path.join(__dirname, '../content');
 const NIVEAUX = ['SNT', '1re', 'Tle'];
-const OBLIGATOIRES = ['essentiel', 'erreurs', 'retenir', 'eclair'];
+const OBLIGATOIRES = ['essentiel', 'retenir', 'eclair'];
 let erreurs = 0;
 
 function signaler(fichier, message) {
@@ -45,6 +47,10 @@ for (const fichier of fichiers) {
     if (i === -1) signaler(fichier, `encadré « ${type} » manquant`);
     else if (i < position) signaler(fichier, `encadré « ${type} » mal placé`);
     else position = i;
+  }
+  const iErreurs = classes.indexOf('erreurs');
+  if (iErreurs !== -1 && (iErreurs < classes.indexOf('essentiel') || iErreurs > classes.indexOf('retenir'))) {
+    signaler(fichier, 'encadré « erreurs » mal placé');
   }
   if (!/<details class="reponse">/.test(body)) signaler(fichier, 'exercice éclair sans réponse repliée');
   if (/<script/i.test(body)) signaler(fichier, 'balise <script> interdite');
