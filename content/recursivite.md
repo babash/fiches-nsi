@@ -48,11 +48,12 @@ print(fact(4))
 </tbody>
 </table>
 <p>On lit « attend » de haut en bas : la pile grandit. Puis on lit « renvoie » de bas en haut : la pile se vide.</p>
-<svg class="schema" viewBox="0 0 270 96" width="270" height="96" role="img" aria-label="La pile d'appels au moment le plus profond de fact(4) : de bas en haut, fact(4), fact(3), fact(2), fact(1), fact(0). fact(0), au sommet, est le cas de base : il finit le premier. Les autres attendent.">
-<g fill="#fff" stroke="#306998" stroke-width="1.5"><rect x="20" y="4" width="84" height="17"/><rect x="20" y="21" width="84" height="17"/><rect x="20" y="38" width="84" height="17"/><rect x="20" y="55" width="84" height="17"/><rect x="20" y="72" width="84" height="17"/></g>
-<g font-family="Fira Code, DejaVu Sans Mono, monospace" font-size="11.5" text-anchor="middle" fill="#1f2328"><text x="62" y="16.5">fact(0)</text><text x="62" y="33.5">fact(1)</text><text x="62" y="50.5">fact(2)</text><text x="62" y="67.5">fact(3)</text><text x="62" y="84.5">fact(4)</text></g>
-<g stroke="#1f2328" stroke-width="1.3" fill="none"><path d="M110 12 H122"/><path d="M110 64 H122"/></g>
-<g font-family="Lato, Arial, sans-serif" font-size="11.5" fill="#1f2328"><text x="126" y="16">sommet : le cas de base,</text><text x="126" y="29">il finit le premier</text><text x="126" y="60">en attente : chacun attend</text><text x="126" y="73">le résultat de l'appel du dessus</text><text x="126" y="89" font-weight="700">la pile d'appels, au plus profond</text></g>
+<svg class="schema" viewBox="0 0 230 104" width="230" height="104" role="img" aria-label="La pile d'appels au moment le plus profond de fact(4) : de bas en haut, fact(4), fact(3), fact(2), fact(1), fact(0). fact(0), au sommet, est le cas de base : il finit le premier. Les autres attendent.">
+<text x="4" y="11" font-family="Lato, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1f2328">La pile d'appels, au plus profond</text>
+<g fill="#fff" stroke="#306998" stroke-width="1.5"><rect x="4" y="16" width="84" height="17"/><rect x="4" y="33" width="84" height="17"/><rect x="4" y="50" width="84" height="17"/><rect x="4" y="67" width="84" height="17"/><rect x="4" y="84" width="84" height="17"/></g>
+<g font-family="Fira Code, DejaVu Sans Mono, monospace" font-size="11.5" text-anchor="middle" fill="#1f2328"><text x="46" y="28.5">fact(0)</text><text x="46" y="45.5">fact(1)</text><text x="46" y="62.5">fact(2)</text><text x="46" y="79.5">fact(3)</text><text x="46" y="96.5">fact(4)</text></g>
+<g stroke="#1f2328" stroke-width="1.3" fill="none"><path d="M94 25 H104"/><path d="M94 76 H104"/></g>
+<g font-family="Lato, Arial, sans-serif" font-size="11.5" fill="#1f2328"><text x="108" y="22">sommet : le cas de</text><text x="108" y="35">base, fini en premier</text><text x="108" y="72">en attente : chacun</text><text x="108" y="85">attend celui du dessus</text></g>
 </svg>
 <p><strong>Pourquoi elle s'arrête</strong> : à chaque appel, <code>n</code> diminue de 1. Un entier positif ou nul finit donc par valoir 0, le cas de base : c'est la <strong>terminaison</strong>.</p>
 </section>
