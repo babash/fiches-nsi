@@ -37,6 +37,7 @@ mots_cles: [arbre, arbre binaire, nœud, racine, feuille, nœud interne, sous-ar
 <li>Les <strong>feuilles</strong> D, G, F n'ont pas d'enfant ; A, B, C, E sont <strong>internes</strong>.</li>
 <li>B est l'<strong>enfant gauche</strong> de A ; A est le <strong>parent</strong> de B.</li>
 <li>La <strong>profondeur</strong> de E est 2 (deux arêtes depuis la racine).</li>
+<li>La hauteur est la plus grande profondeur : ici 3, celle de G.</li>
 <li>On représente (3 + 4) × 2 par un arbre binaire : × à la racine, + et 2 dessous. Un arbre généalogique est aussi un arbre.</li>
 <li><strong>Encadrement</strong> : <em>h</em> + 1 ≤ <em>n</em> ≤ 2<sup><em>h</em>+1</sup> − 1 (ici 4 ≤ 7 ≤ 15). Un arbre filiforme a <em>h</em> = <em>n</em> − 1 ; un arbre équilibré, <em>h</em> ≈ log<sub>2</sub>(<em>n</em>).</li>
 </ul>
